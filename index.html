@@ -1,49 +1,847 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AOV Skin Studio v12 – Fast Preview & High-Res</title>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AOV Skin Studio v12 – Dark Esports Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0d1421;--panel:#172235;--panel2:#101a2b;--line:#30435f;--muted:#aab8cc;--text:#edf3fc;--accent:#83b5ff;--good:#75d6aa;--warn:#ffd18a;--danger:#ff9999}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 'Inter',system-ui,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}main{max-width:1440px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}h1{font-size:26px;margin:0}.sub{color:var(--muted);margin:4px 0 0}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.tab,.btn{border:1px solid var(--line);background:#22324c;color:var(--text);border-radius:8px;padding:9px 13px;cursor:pointer}.tab.active,.btn.primary{background:#315b91;border-color:#5686c5}.btn.danger{border-color:#895353;background:#512e37}.btn:disabled{opacity:.45;cursor:not-allowed}.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px;margin-bottom:14px}.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:14px}.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.field input,.field select,.field textarea,input[type=text],input[type=number]{width:100%;padding:9px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;color:var(--text)}input[type=file]{max-width:100%;color:var(--muted)}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.muted,.hint{color:var(--muted);font-size:12px}.good{color:var(--good)}.warn{color:var(--warn)}.dangerText{color:var(--danger)}.hidden{display:none!important}.preview{background:#080e18;border:1px solid var(--line);border-radius:8px;min-height:260px;display:grid;place-items:center;overflow:auto;padding:8px}.preview img{max-width:100%;max-height:520px;display:block}.queue,.library{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:9px;max-height:520px;overflow:auto}.item{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}.item img{width:100%;height:145px;object-fit:contain;background:#080e18;border-radius:5px}.item strong{display:block;overflow-wrap:anywhere;margin:5px 0}.item .meta{font-size:11px;color:var(--muted)}.item input{margin-top:5px}.badge{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 7px;font-size:10px;color:var(--muted)}.badge.good{color:var(--good);border-color:#426f5d}.badge.warn{color:var(--warn);border-color:#80683f}.bar{height:1px;background:var(--line);margin:13px 0}.cropPrev{position:relative;display:inline-block;max-width:100%}.cropPrev img{display:block;max-width:100%;max-height:540px}.cropRect{position:absolute;border:2px solid #39edaa;box-shadow:0 0 0 9999px #0008;pointer-events:none}.stats{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}.thumbRow{display:flex;gap:3px;flex-wrap:wrap}.composePreview{overflow:auto;background:#080e18;padding:8px;border:1px solid var(--line);border-radius:8px}.composePreview canvas{max-width:100%;height:auto;display:block;margin:0 auto 10px}.composeLayout{display:grid;grid-template-columns:minmax(360px,.88fr) minmax(480px,1.12fr);gap:14px;align-items:start}.composeControls{min-width:0}.composeSide{position:sticky;top:12px;min-width:0}.livePanel{max-height:calc(100vh - 28px);overflow:auto}.composePreview{min-height:300px;max-height:calc(100vh - 260px)}.composePreview canvas{width:100%;height:auto}.resourceRow{display:grid;grid-template-columns:44px minmax(120px,1fr) minmax(150px,220px) auto;gap:10px;align-items:center}.resourceThumb{width:44px;height:44px;object-fit:contain;background:#0a1120;border:1px solid var(--line);border-radius:6px}.itemFields{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:9px}.statIcon{width:76px;height:76px;object-fit:contain;display:block;margin:6px auto 0}.statCell{text-align:center;border:1px solid #536987;border-radius:8px;padding:8px;background:#1a2a43}.accountHeader{display:grid;grid-template-columns:minmax(145px,190px) minmax(250px,1fr) minmax(260px,1.2fr);gap:12px;align-items:stretch;padding:10px}.accountLeft{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}.accountAvatar{width:100%;max-height:115px;object-fit:contain}.accountIngame{width:100%;max-height:105px;object-fit:contain}.accountStats{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:center}.accountRank{width:100%;height:100%;max-height:220px;object-fit:contain;min-height:80px}.itemTile{border:1px solid #657891;padding:6px;text-align:center;min-width:0}.itemTile img{width:100%;height:70px;object-fit:contain}.itemTile .count{font-weight:700;font-size:16px}.itemTile .itemName{font-size:11px;color:#d7e3f3;overflow-wrap:anywhere}@media(max-width:760px){.accountHeader{grid-template-columns:110px minmax(150px,1fr)}.accountRank{grid-column:1/-1;max-height:170px}.composeLayout{grid-template-columns:1fr}}.swapActive{background:#795c26!important;border-color:#d8ad55!important}.library .item{touch-action:manipulation}.selectable{position:relative}.selectable .pickbox{position:absolute;top:10px;left:10px;width:22px;height:22px;z-index:2;accent-color:#69a8ff;cursor:pointer}.buttonChoice{display:grid;grid-template-columns:64px minmax(140px,1fr) minmax(180px,1fr);gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}.buttonChoice img{width:64px;height:72px;object-fit:contain;background:#080e18;border-radius:5px}.buttonChoice select{width:100%;padding:8px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px}.library .item img{user-select:none}.drop{border:1px dashed #58749a;padding:12px;border-radius:8px;color:var(--muted)}.sectionTitle{margin:0 0 10px;font-size:17px}.accountMock{display:grid;grid-template-columns:1fr 1fr;gap:4px;border:1px solid #71839c;padding:3px}.accountMock>div{min-height:95px;background:#243651;padding:10px}.skinMock{display:grid;grid-template-columns:repeat(13,1fr);gap:0;border:1px solid #71839c;padding:1px}.skinMock span{aspect-ratio:255/392;background:#405777;border-right:1px solid #8a9bb0}.skinMock span:nth-child(even){background:#536b8c}.check{display:flex;gap:7px;align-items:center}.footer{color:var(--muted);font-size:11px;margin-top:20px}@media(max-width:980px){.composeLayout{grid-template-columns:1fr}.composeSide{position:static}.livePanel{max-height:none}.composePreview{max-height:none}}@media(max-width:850px){main{padding:12px}.grid2{grid-template-columns:1fr}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.queue,.library{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+/* ==========================================================================
+   AOV Skin Studio – Dark Media/Photo Studio × Esports Gaming Design System
+   Generated via ui-ux-pro-max guidelines (OLED Dark + Cyan + Esports Gold)
+   ========================================================================== */
+:root {
+  color-scheme: dark;
 
-/* AOV Skin Studio v9 – responsive controls, layout simulator, and exact grid composition */
-.composeLayout{grid-template-columns:minmax(360px,.88fr) minmax(480px,1.12fr)}
-.composePreview{overflow:auto;max-height:calc(100vh - 250px)}
-.composePreview canvas{display:block;width:100%;height:auto;max-width:100%;margin:0 auto 10px}
-.buttonSlots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:12px}
-.buttonSlot{min-width:0;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px}
-.buttonSlot label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
-.buttonSlot select{width:100%;min-width:0;padding:8px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px}
-.buttonSlot img{display:block;width:100%;height:74px;object-fit:contain;margin-top:7px;background:#080e18;border-radius:5px}
-.avatarPreview{visibility:hidden;width:76px;height:76px;object-fit:cover;border:1.5px solid rgba(255,255,255,.75);border-radius:11px;background:#080e18}
-@media(max-width:900px){.buttonSlots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  /* Core obsidian & layered dark surfaces */
+  --bg: #080a0f;
+  --bg-canvas: #05070b;
+  --panel: rgba(16, 20, 29, 0.84);
+  --panel-solid: #10141d;
+  --panel2: rgba(10, 13, 20, 0.88);
+  --surface-elevated: rgba(24, 30, 43, 0.92);
+  --surface-hover: rgba(255, 255, 255, 0.065);
 
+  /* Hairline translucent borders (anti box-in-box) */
+  --line: rgba(255, 255, 255, 0.08);
+  --line-subtle: rgba(255, 255, 255, 0.05);
+  --line-strong: rgba(255, 255, 255, 0.15);
 
-.buttonSlots .hint{grid-column:1/-1}
-.simBox{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px;margin:10px 0}
-.styleChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
-.styleCard{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:9px 10px;cursor:pointer;text-align:left;color:var(--text);transition:border-color .15s,background .15s}
-.styleCard.active{border-color:var(--accent);background:#223a5e}
-.styleCard strong{display:block;font-size:13px;margin-bottom:2px}
-.styleCard span{display:block;font-size:11px;color:var(--muted)}
-@media(max-width:760px){.styleChoices{grid-template-columns:1fr}}
+  /* Typography colors (WCAG >= 4.5:1 verified on #080a0f / #10141d) */
+  --text: #f1f5f9;
+  --text-soft: #cbd5e1;
+  --muted: #94a3b8;
 
-/* Khu vực 2 - Chọn nút bấm & thông báo hạ kiểu thẻ lưới có tìm kiếm */
+  /* Studio Cyan & Esports Gold accents */
+  --cyan: #06b6d4;
+  --cyan-bright: #22d3ee;
+  --cyan-deep: #0e7490;
+  --cyan-soft: rgba(6, 182, 212, 0.14);
+  --accent: #22d3ee;
+
+  --gold: #f59e0b;
+  --gold-bright: #fbbf24;
+  --gold-deep: #d97706;
+  --gold-soft: rgba(245, 158, 11, 0.14);
+
+  /* Semantic states */
+  --good: #34d399;
+  --good-soft: rgba(52, 211, 153, 0.12);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
+  --danger: #fca5a5;
+  --danger-strong: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.14);
+
+  /* Font families (Vietnamese-ready + Inter preserved for Canvas export) */
+  --font-display: 'Chakra Petch', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radius & Motion tokens */
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 15px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-mid: 220ms;
+
+  /* Elevation shadows */
+  --shadow-panel: 0 12px 32px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --shadow-canvas: 0 18px 48px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --ring: rgba(34, 211, 238, 0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Custom dark studio scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.24) transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.4); background-clip: content-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 42% at 14% -8%, rgba(6, 182, 212, 0.09), transparent 62%),
+    radial-gradient(ellipse 70% 38% at 88% -6%, rgba(245, 158, 11, 0.08), transparent 60%),
+    linear-gradient(180deg, #0b0e16 0%, #080a0f 48%, #07090e 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font: 14px/1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--cyan-bright);
+  outline-offset: 2px;
+}
+
+main {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 18px 22px 32px;
+}
+
+/* ---------- Header ---------- */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  background: rgba(14, 18, 26, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+.brandWrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.brandLogo {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(245, 158, 11, 0.18));
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 0 22px -6px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.brandLogo svg { width: 22px; height: 22px; }
+h1 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  margin: 0;
+  background: linear-gradient(100deg, #ffffff 15%, #e2e8f0 55%, #fcd34d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sub {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 2px 0 0;
+  letter-spacing: 0.01em;
+}
+.headerMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Modern Segmented Tab Bar ---------- */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  margin: 0 0 16px;
+  background: rgba(12, 16, 24, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  border-radius: 9px;
+  padding: 10px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-mid) var(--ease-out);
+}
+.tab svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.78;
+  transition: opacity var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.tab .tabStep {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.tab:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.045);
+}
+.tab:hover svg { opacity: 1; }
+.tab.active {
+  color: #f8fafc;
+  background: linear-gradient(180deg, rgba(6, 182, 212, 0.2), rgba(6, 182, 212, 0.09));
+  border-color: rgba(34, 211, 238, 0.36);
+  box-shadow: 0 4px 16px -6px rgba(6, 182, 212, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.tab.active::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--cyan-bright), transparent);
+}
+.tab.active svg { color: var(--cyan-bright); opacity: 1; }
+.tab.active .tabStep {
+  background: rgba(34, 211, 238, 0.2);
+  color: #cffafe;
+}
+
+@keyframes studioTabIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+main > section:not(.hidden) {
+  animation: studioTabIn var(--dur-mid) var(--ease-out);
+}
+
+/* ---------- Panels & Cards (Frosted glass, zero heavy box-in-box) ---------- */
+.panel {
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-panel);
+  transition: border-color var(--dur-mid) var(--ease-out);
+}
+.panel:hover {
+  border-color: rgba(255, 255, 255, 0.115);
+}
+
+.sectionTitle {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.sectionTitle svg {
+  width: 16px;
+  height: 16px;
+  color: var(--cyan-bright);
+  flex-shrink: 0;
+}
+h3.sectionTitle, h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Button System Hierarchy ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text-soft);
+  border-radius: var(--radius-sm);
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: background var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out),
+              opacity var(--dur-fast) var(--ease-out);
+}
+.btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+.btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.095);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+.btn:active:not(:disabled) {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+/* Secondary-tier workflow CTAs: Studio Cyan */
+.btn.primary {
+  background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+  border-color: rgba(34, 211, 238, 0.45);
+  color: #ffffff;
+  box-shadow: 0 4px 14px -4px rgba(6, 182, 212, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.btn.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  border-color: rgba(103, 232, 249, 0.65);
+  box-shadow: 0 6px 20px -4px rgba(6, 182, 212, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+/* Hero CTAs (Generate Preview & Export PNG): Esports Gold */
+#generatePreviewBtn,
+#exportComposite {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  border-color: rgba(253, 224, 71, 0.55);
+  color: #090b10;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 9px 16px;
+  box-shadow: 0 6px 20px -5px rgba(245, 158, 11, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+#generatePreviewBtn:hover:not(:disabled),
+#exportComposite:hover:not(:disabled) {
+  background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+  border-color: rgba(254, 240, 138, 0.8);
+  color: #05070b;
+  box-shadow: 0 8px 26px -4px rgba(251, 191, 36, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Minimalist Ghost Danger Buttons */
+.btn.danger {
+  background: transparent;
+  border-color: rgba(248, 113, 113, 0.24);
+  color: var(--danger);
+}
+.btn.danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+  border-color: rgba(248, 113, 113, 0.58);
+  color: #fee2e2;
+  box-shadow: none;
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btnCompact {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+/* Swap mode active highlight (Gold) */
+.swapActive {
+  background: rgba(245, 158, 11, 0.2) !important;
+  border-color: rgba(251, 191, 36, 0.72) !important;
+  color: #fde68a !important;
+  box-shadow: 0 0 18px -4px rgba(245, 158, 11, 0.48) !important;
+}
+
+/* ---------- Form Controls ---------- */
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr); gap: 16px; }
+.fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.fields.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.field label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 5px;
+  letter-spacing: 0.01em;
+}
+.field input,
+.field select,
+.field textarea,
+input[type=text],
+input[type=number],
+select {
+  width: 100%;
+  padding: 8.5px 11px;
+  background: var(--panel2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+input[type=number] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.field input:hover,
+.field select:hover,
+.field textarea:hover,
+input[type=text]:hover,
+input[type=number]:hover,
+select:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+input[type=text]:focus,
+input[type=number]:focus,
+select:focus {
+  border-color: var(--cyan-bright);
+  background: rgba(10, 15, 24, 0.96);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
+}
+.field input:disabled,
+select:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.field textarea { resize: vertical; line-height: 1.5; }
+input[type=file] {
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+input[type=file]::file-selector-button {
+  margin-right: 10px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+input[type=file]::file-selector-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+input[type=checkbox] {
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+
+.check {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-soft);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ---------- Utility Layouts & Badges ---------- */
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.between { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.muted, .hint { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.good { color: var(--good); }
+.warn { color: var(--warn); }
+.dangerText { color: var(--danger); }
+.hidden { display: none !important; }
+.bar {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+  margin: 14px 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+.badge.good {
+  color: var(--good);
+  border-color: rgba(52, 211, 153, 0.34);
+  background: var(--good-soft);
+}
+.badge.warn {
+  color: var(--warn);
+  border-color: rgba(251, 191, 36, 0.36);
+  background: var(--warn-soft);
+}
+.badgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+#liveStatus::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  flex-shrink: 0;
+}
+
+.stats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  margin-top: 9px;
+}
+
+/* ---------- Studio Dot-Grid Preview Workbenches ---------- */
+.preview,
+.composePreview {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(rgba(148, 163, 184, 0.17) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.6);
+  overflow: auto;
+}
+.preview {
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+.preview img {
+  max-width: 100%;
+  max-height: 520px;
+  display: block;
+  border-radius: 6px;
+  box-shadow: var(--shadow-canvas);
+}
+
+.composePreview {
+  padding: 16px;
+  min-height: 320px;
+  max-height: calc(100vh - 280px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.composePreview > .hint {
+  margin: auto;
+  text-align: center;
+  max-width: 340px;
+  padding: 16px 20px;
+  background: rgba(16, 20, 29, 0.72);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  line-height: 1.55;
+}
+.composePreview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  margin: 0 auto 8px;
+  border-radius: 6px;
+  box-shadow: var(--shadow-canvas);
+}
+
+/* Crop Overlay */
+.cropPrev { position: relative; display: inline-block; max-width: 100%; }
+.cropPrev img { display: block; max-width: 100%; max-height: 540px; border-radius: 6px; }
+.cropRect {
+  position: absolute;
+  border: 2px solid var(--cyan-bright);
+  box-shadow: 0 0 0 9999px rgba(4, 7, 13, 0.62), 0 0 14px rgba(34, 211, 238, 0.55);
+  pointer-events: none;
+}
+
+/* ---------- Queue & Library Grids ---------- */
+.queue, .library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 10px;
+  max-height: 560px;
+  overflow: auto;
+  padding: 2px;
+}
+.item {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  min-width: 0;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+.item:hover {
+  border-color: rgba(34, 211, 238, 0.35);
+  background: var(--surface-elevated);
+  box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.7);
+}
+.item img {
+  width: 100%;
+  height: 152px;
+  object-fit: contain;
+  background: #06080d;
+  border-radius: 7px;
+  user-select: none;
+}
+.item strong {
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 6px 0 2px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+.item .meta {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  margin: 4px 0;
+}
+.item input[type=text] {
+  margin-top: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+.item .badge { margin: 4px 0 6px; font-size: 10px; padding: 2px 8px; }
+.item .row { gap: 6px; }
+.item .btn { width: 100%; padding: 6px 8px; font-size: 12px; }
+.library .item { touch-action: manipulation; }
+
+.selectable { position: relative; }
+.selectable .pickbox {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 20px;
+  height: 20px;
+  z-index: 2;
+  accent-color: var(--cyan);
+  cursor: pointer;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85));
+}
+
+/* ---------- Tab 3 Compose Workspace Layout ---------- */
+.composeLayout {
+  display: grid;
+  grid-template-columns: minmax(380px, 0.88fr) minmax(460px, 1.12fr);
+  gap: 16px;
+  align-items: start;
+}
+.composeControls { min-width: 0; }
+.composeSide { position: sticky; top: 14px; min-width: 0; }
+.livePanel {
+  max-height: calc(100vh - 28px);
+  overflow: auto;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.liveActionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-subtle);
+}
+
+/* Recessed inner well (no harsh border clutter) */
+.simBox {
+  background: var(--panel2);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.itemFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.avatarPreview {
+  visibility: hidden;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  background: var(--bg-canvas);
+}
+
+/* ---------- Tab 4 Resource Manager ---------- */
+#resourceManager {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 440px;
+  overflow: auto;
+  padding-right: 2px;
+}
+.resourceRow {
+  display: grid;
+  grid-template-columns: 44px minmax(120px, 1fr) minmax(150px, 230px) auto;
+  gap: 10px;
+  align-items: center;
+  background: var(--panel2) !important;
+  border: 1px solid var(--line-subtle) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 8px 10px !important;
+  box-shadow: none !important;
+}
+.resourceRow:hover {
+  border-color: var(--line-strong) !important;
+  background: var(--surface-elevated) !important;
+}
+.resourceThumb {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  background: var(--bg-canvas);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+/* ---------- Legacy helper classes preserved ---------- */
+.thumbRow { display: flex; gap: 3px; flex-wrap: wrap; }
+.statIcon { width: 76px; height: 76px; object-fit: contain; display: block; margin: 6px auto 0; }
+.statCell { text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--panel2); }
+.accountHeader { display: grid; grid-template-columns: minmax(145px, 190px) minmax(250px, 1fr) minmax(260px, 1.2fr); gap: 12px; align-items: stretch; padding: 10px; }
+.accountLeft { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.accountAvatar { width: 100%; max-height: 115px; object-fit: contain; }
+.accountIngame { width: 100%; max-height: 105px; object-fit: contain; }
+.accountStats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: center; }
+.accountRank { width: 100%; height: 100%; max-height: 220px; object-fit: contain; min-height: 80px; }
+.itemTile { border: 1px solid var(--line); padding: 6px; text-align: center; min-width: 0; border-radius: 8px; }
+.itemTile img { width: 100%; height: 70px; object-fit: contain; }
+.itemTile .count { font-weight: 700; font-size: 16px; }
+.itemTile .itemName { font-size: 11px; color: var(--text-soft); overflow-wrap: anywhere; }
+.buttonChoice { display: grid; grid-template-columns: 64px minmax(140px, 1fr) minmax(180px, 1fr); gap: 10px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); }
+.buttonChoice img { width: 64px; height: 72px; object-fit: contain; background: #06080d; border-radius: 5px; }
+.buttonChoice select { width: 100%; padding: 8px; }
+.buttonSlots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
+.buttonSlots .hint { grid-column: 1 / -1; }
+.buttonSlot { min-width: 0; border: 1px solid var(--line); background: var(--panel2); border-radius: 8px; padding: 8px; }
+.buttonSlot label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.buttonSlot select { width: 100%; min-width: 0; padding: 8px; }
+.buttonSlot img { display: block; width: 100%; height: 74px; object-fit: contain; margin-top: 7px; background: #06080d; border-radius: 5px; }
+.styleChoices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+.styleCard { border: 1px solid var(--line); background: var(--panel2); border-radius: 8px; padding: 9px 10px; cursor: pointer; text-align: left; color: var(--text); transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
+.styleCard.active { border-color: var(--cyan-bright); background: var(--cyan-soft); }
+.styleCard strong { display: block; font-size: 13px; margin-bottom: 2px; }
+.styleCard span { display: block; font-size: 11px; color: var(--muted); }
+.drop { border: 1px dashed var(--line-strong); padding: 12px; border-radius: 8px; color: var(--muted); }
+.accountMock { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border: 1px solid var(--line); padding: 3px; }
+.accountMock > div { min-height: 95px; background: var(--panel2); padding: 10px; }
+.skinMock { display: grid; grid-template-columns: repeat(13, 1fr); gap: 0; border: 1px solid var(--line); padding: 1px; }
+.skinMock span { aspect-ratio: 255 / 392; background: #1e293b; border-right: 1px solid rgba(255, 255, 255, 0.12); }
+.skinMock span:nth-child(even) { background: #273449; }
+
+/* ---------- Khu vực 2 - Nút bấm & thông báo hạ ---------- */
+.kv2-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
 .kv2-selected-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  min-height: 32px;
+  min-height: 30px;
   align-items: center;
   margin-bottom: 10px;
 }
 .kv2-empty-badge {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--line-subtle);
+  color: var(--muted);
+  font-size: 11.5px;
   font-weight: 500;
 }
 .kv2-chip {
@@ -51,40 +849,40 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(59, 130, 246, 0.22);
-  border: 1px solid rgba(96, 165, 250, 0.5);
-  color: #e2e8f0;
-  font-size: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--cyan-soft);
+  border: 1px solid rgba(34, 211, 238, 0.42);
+  color: #ecfeff;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
 .kv2-chip:hover {
-  background: rgba(239, 68, 68, 0.25);
-  border-color: rgba(248, 113, 113, 0.6);
+  background: var(--danger-soft);
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fee2e2;
 }
 .kv2-search-input {
   width: 100%;
-  box-sizing: border-box;
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: rgba(15, 23, 42, 0.75);
-  color: #f8fafc;
-  font-family: 'Inter', sans-serif;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--panel2);
+  color: var(--text);
   font-size: 13px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   outline: none;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 .kv2-search-input:focus {
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
+  border-color: var(--cyan-bright);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
 }
 .kv2-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 8px;
   max-height: 290px;
   overflow-y: auto;
   padding-right: 4px;
@@ -94,33 +892,37 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: rgba(30, 41, 59, 0.75);
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--panel2);
+  border: 1px solid var(--line);
   cursor: pointer;
-  transition: all 0.15s ease;
   user-select: none;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
 }
 .kv2-card:hover {
-  border-color: rgba(96, 165, 250, 0.55);
-  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(34, 211, 238, 0.45);
+  background: var(--surface-elevated);
 }
 .kv2-card.selected {
-  background: rgba(37, 99, 235, 0.22);
-  border: 1.5px solid #60a5fa;
-  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.25);
+  background: linear-gradient(180deg, rgba(6, 182, 212, 0.18), rgba(6, 182, 212, 0.08));
+  border-color: rgba(34, 211, 238, 0.72);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25), 0 6px 16px -8px rgba(6, 182, 212, 0.45);
 }
 .kv2-card-order {
   position: absolute;
   top: 6px;
   right: 7px;
-  background: #2563eb;
-  color: #fff;
-  font-size: 10.5px;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+  color: #090b10;
+  font-family: var(--font-mono);
+  font-size: 10px;
   font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 999px;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 .kv2-card-thumb {
   width: 100%;
@@ -128,15 +930,14 @@
   object-fit: contain;
   margin-bottom: 6px;
   border-radius: 6px;
-  background: rgba(8, 14, 24, 0.45);
+  background: #06080d;
 }
 .kv2-card-title {
-  font-family: 'Inter', sans-serif;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #f1f5f9;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
   line-height: 1.35;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
   overflow-wrap: anywhere;
 }
 .kv2-card-meta {
@@ -146,29 +947,22 @@
   flex-wrap: wrap;
 }
 .kv2-tag {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
-  padding: 2px 7px;
+  padding: 2px 6px;
   border-radius: 5px;
-  background: rgba(148, 163, 184, 0.16);
-  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-soft);
 }
-.kv2-sub {
-  font-size: 10.5px;
-  color: #94a3b8;
-}
-.kv2-card.selected .kv2-sub {
-  color: #93c5fd;
-  font-weight: 600;
-}
-
+.kv2-sub { font-size: 10px; color: var(--muted); }
+.kv2-card.selected .kv2-sub { color: var(--cyan-bright); font-weight: 600; }
 .kv2-card.delete-mode {
-  border-color: rgba(248, 113, 113, 0.75);
-  background: rgba(127, 29, 29, 0.28);
+  border-color: rgba(248, 113, 113, 0.65);
+  background: rgba(127, 29, 29, 0.22);
 }
 .kv2-card.delete-mode:hover {
-  border-color: #ef4444;
-  background: rgba(185, 28, 28, 0.38);
+  border-color: var(--danger-strong);
+  background: rgba(185, 28, 28, 0.34);
 }
 .kv2-card-del {
   position: absolute;
@@ -177,9 +971,9 @@
   width: 20px;
   height: 20px;
   border-radius: 999px;
-  border: 1px solid rgba(248, 113, 113, 0.55);
-  background: rgba(127, 29, 29, 0.85);
-  color: #fecaca;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  background: rgba(20, 12, 16, 0.88);
+  color: #fca5a5;
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
@@ -189,125 +983,779 @@
   cursor: pointer;
   z-index: 2;
   padding: 0;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
-.kv2-card-del:hover {
-  background: #dc2626;
+.kv2-card-del:hover { background: #dc2626; color: #fff; }
+
+/* ---------- Compose Skin Grid: compact portrait cards, search/filter, density & fullscreen modal ---------- */
+.composeGridWrap {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.composeToolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: var(--panel2);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  padding: 9px;
+}
+.composeToolbarRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.composeSearchInput {
+  flex: 1;
+  min-width: 150px;
+  padding: 6px 10px !important;
+  font-size: 12.5px;
+}
+.composePillGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 2px;
+  border-radius: 8px;
+}
+.composePill {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+.composePill:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+.composePill.active {
+  background: var(--cyan-soft);
+  border-color: rgba(34, 211, 238, 0.42);
+  color: #ecfeff;
+}
+.composeExpandBtn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(34, 211, 238, 0.38);
+  background: rgba(6, 182, 212, 0.12);
+  color: #a5f3fc;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+.composeExpandBtn svg { width: 14px; height: 14px; }
+.composeExpandBtn:hover {
+  background: rgba(6, 182, 212, 0.22);
+  border-color: rgba(34, 211, 238, 0.65);
   color: #fff;
 }
-</style></head><body><main>
-<div class="top"><div><h1>AOV Skin Studio</h1><div class="sub">Cắt skin · Quản lý thư viện · Ghép ảnh tài khoản · Xuất PNG</div></div><div class="row"><span class="badge good">Sony preset 2560 × 1096</span><span class="badge">Lưu cục bộ bằng IndexedDB</span></div></div>
-<div class="tabs"><button class="tab active" data-tab="crop">1. Nhập & cắt</button><button class="tab" data-tab="library">2. Thư viện skin</button><button class="tab" data-tab="compose">3. Ghép ảnh</button><button class="tab" data-tab="backup">4. Sao lưu & cài đặt</button></div>
-<section id="tab-crop">
-<div class="panel"><div class="between"><div><h2 class="sectionTitle">Nhập screenshot và cắt skin</h2><div class="hint">Mỗi screenshot tương ứng một skin. Preset mặc định: X=193, Y=356, rộng=255, cao=392 px. Có thể chỉnh bằng ô số hoặc con lăn.</div></div><label class="btn primary">＋ Chọn ảnh từ thiết bị<input id="screens" type="file" accept="image/*" multiple hidden></label></div>
-<div class="grid2" style="margin-top:12px"><div><div class="preview" id="cropPreview"><span class="hint">Chọn screenshot để xem vùng cắt</span></div><div class="stats"><span id="sourceDim">Chưa có ảnh</span><span id="cropDim">Crop: 255 × 392 px</span><span id="cropStatus"></span></div></div><div><h3 class="sectionTitle">Thông số vùng cắt (pixel ảnh nguồn)</h3><div class="fields"><div class="field"><label>X</label><input id="cx" type="number" value="193" min="0"></div><div class="field"><label>Y</label><input id="cy" type="number" value="356" min="0"></div><div class="field"><label>Chiều rộng</label><input id="cw" type="number" value="255" min="1"></div><div class="field"><label>Chiều cao</label><input id="ch" type="number" value="392" min="1"></div></div><div class="row" style="margin-top:9px"><button class="btn" id="cropReset">Khôi phục preset cơ bản</button><button class="btn" id="cropApply">Cập nhật xem trước</button></div><p class="hint">Con lăn trên từng ô: 1 px; Shift + lăn: 5 px; Ctrl + lăn: 10 px. Khung cắt lấy phần bên trong viền vàng, không lấy viền. Nếu ảnh nguồn không đúng 2560 × 1096, kiểm tra lại trước khi cắt.</p><div class="bar"></div><div class="field"><label>Tên tướng / tên skin (áp dụng ảnh đang chọn)</label><input id="cropName" type="text" placeholder="Ví dụ: Hayate – Dimension Breaker"></div><div class="row" style="margin-top:9px"><button class="btn primary" id="saveCrop">Cắt ảnh đang chọn vào thư viện</button><button class="btn" id="saveAllCrop">Cắt tất cả screenshot vào thư viện</button><button class="btn" id="exportCropZip">Xuất crop ZIP để upscale</button></div><div class="hint" id="cropMessage" style="margin-top:8px"></div></div></div></div>
-<div class="panel"><div class="between"><h3 class="sectionTitle">Danh sách screenshot chờ cắt</h3><div class="row"><span class="hint" id="shotCount">0 ảnh</span><button class="btn danger" id="clearShots">Xóa ảnh đã chọn</button></div></div><div class="row" style="margin:8px 0"><label class="check"><input id="selectAllShots" type="checkbox"> Chọn tất cả</label><span class="hint" id="shotSelectedCount">Đã chọn 0 ảnh</span></div><div id="shotQueue" class="queue"></div></div>
-</section>
-<section id="tab-library" class="hidden">
-<div class="panel"><div class="between"><div><h2 class="sectionTitle">Thư viện skin</h2><div class="hint">Ảnh gốc và ảnh upscale được lưu riêng. Ảnh upscale sẽ được dùng khi ghép thành phẩm.</div></div><div class="row"><label class="btn">＋ Nhập ảnh đã cắt<input id="croppedFiles" type="file" accept="image/*" multiple hidden></label><label class="btn">＋ Nhập ảnh upscale<input id="upscaledFiles" type="file" accept="image/*" multiple hidden></label><button class="btn" id="refreshLib">Làm mới</button></div></div><div class="fields two" style="margin:12px 0"><div class="field"><label>Tìm theo mã / tên skin</label><input id="searchLib" type="text" placeholder="skin_0001, Hayate..."></div><div class="field"><label>Lọc trạng thái</label><select id="filterLib"><option value="all">Tất cả</option><option value="pending">Chờ upscale</option><option value="done">Đã upscale</option></select></div></div><div class="stats" id="libStats"></div><div class="row" style="margin:8px 0"><label class="check"><input id="selectAllLibrary" type="checkbox"> Chọn tất cả ảnh đang hiển thị</label><span class="hint" id="librarySelectedCount">Đã chọn 0 skin</span><button class="btn" id="markSelectedPending">Đưa ảnh đã chọn vào danh sách crop chờ upscale</button><button class="btn danger" id="deleteSelectedLibrary">Xóa skin đã chọn</button></div><div id="libraryGrid" class="library" style="margin-top:10px"></div><div class="hint" id="importMessage" style="margin-top:9px"></div></div>
-</section>
-<section id="tab-compose" class="hidden">
-<div class="composeLayout">
- <div class="composeControls">
-  <div class="panel"><div class="between"><div><h2 class="sectionTitle">Khu vực 1 – Ảnh ingame</h2><div class="hint">Ảnh chụp tổng thể tài khoản trong game. Luôn giữ nguyên tỷ lệ gốc theo chiều ngang của khung ghép; có thể tắt hiển thị để chỉ xuất Khu vực 2 &amp; 3.</div></div><div class="row"><label class="btn primary">＋ Chọn ảnh ingame<input id="ingameImage" type="file" accept="image/*" hidden></label><button class="btn danger" id="clearIngame" type="button">Xóa ảnh ingame</button></div></div><div class="row" style="margin-top:8px"><label class="check"><input id="showIngame" type="checkbox" checked> Hiển thị Khu vực 1 trong ảnh xuất</label></div><div id="ingamePreview" class="preview" style="margin-top:10px;min-height:90px"><span class="hint">Chưa chọn ảnh ingame</span></div></div>
-  <div class="panel" id="section-kv2">
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
-      <h2 class="sectionTitle" style="margin:0;">Khu vực 2 – Nút bấm + thông báo hạ</h2>
-      <div class="row" style="gap:6px;">
-        <button type="button" class="btn danger hidden" id="kv2ClearBtn" style="padding:5px 10px; font-size:12px;">Bỏ chọn tất cả</button>
-        <button type="button" class="btn danger" id="kv2DeleteBtn" style="padding:5px 10px; font-size:12px;">🗑 Xóa ảnh</button>
-        <label style="cursor:pointer; font-size:12px; padding:5px 10px; border-radius:8px; background:rgba(59,130,246,0.2); border:1px solid rgba(96,165,250,0.4); color:#93c5fd; font-weight:600;">
-          + Thêm ảnh
-          <input type="file" id="kv2UploadInput" accept="image/*" multiple hidden>
-        </label>
+#composeGrid {
+  display: grid;
+  gap: 6px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
+  align-content: start;
+}
+#composeGrid.density-large { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+#composeGrid.density-medium { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+#composeGrid.density-small { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 5px; }
+#composeGrid.density-tiny { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 4px; }
+
+.composeCard {
+  position: relative;
+  background: #0d1119;
+  border: 1.5px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  padding: 3px;
+  min-width: 0;
+  overflow: hidden;
+  user-select: none;
+  touch-action: manipulation;
+  content-visibility: auto;
+  contain-intrinsic-size: 92px 158px;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+.composeCard:hover {
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 6px 16px -6px rgba(6, 182, 212, 0.35);
+}
+.composeCard.selected {
+  border-color: var(--cyan-bright);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.4), 0 6px 18px -6px rgba(6, 182, 212, 0.42);
+  background: #0f1d2b;
+}
+.composeCard.swapPick {
+  border-color: var(--gold-bright) !important;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.6), 0 0 22px -4px rgba(245, 158, 11, 0.55) !important;
+}
+.composeCard.dragOver {
+  border-color: var(--good) !important;
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.55) !important;
+  transform: scale(1.03);
+}
+.composeCardThumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 255 / 392;
+  object-fit: cover;
+  background: #05070b;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.composeCardCheck {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--cyan);
+  cursor: pointer;
+  z-index: 3;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
+}
+.composeCardOrder {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+  color: #090b10;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: var(--radius-pill);
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+.composeCardLabel {
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px 3px 2px;
+}
+.composeCard.selected .composeCardLabel {
+  color: #ecfeff;
+  font-weight: 600;
+}
+#composeGrid.density-small .composeCardCheck { width: 16px; height: 16px; top: 5px; left: 5px; }
+#composeGrid.density-small .composeCardOrder { font-size: 8.5px; top: 5px; right: 5px; padding: 2px 4px; }
+#composeGrid.density-small .composeCardLabel { font-size: 9.5px; }
+#composeGrid.density-tiny .composeCard { padding: 2px; border-radius: 6px; contain-intrinsic-size: 58px 92px; }
+#composeGrid.density-tiny .composeCardCheck { width: 14px; height: 14px; top: 4px; left: 4px; }
+#composeGrid.density-tiny .composeCardOrder { font-size: 8px; top: 4px; right: 4px; padding: 1px 4px; }
+#composeGrid.density-tiny .composeCardLabel { display: none; }
+.composeEmptyMsg {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 28px 14px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* ---------- Fullscreen Skin Sort Modal ---------- */
+.composeModalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 5, 10, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.composeModal {
+  width: min(96vw, 1800px);
+  height: 93vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(13, 17, 25, 0.96);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.composeModalHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+.composeModalBody { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.composeModalBody .composeGridWrap { margin-top: 0; flex: 1; min-height: 0; }
+.composeModalBody #composeGrid { flex: 1; min-height: 0; max-height: none; }
+.composeModalBody .composeExpandBtn { display: none; }
+
+/* ---------- Footer ---------- */
+.footer {
+  color: var(--muted);
+  font-size: 11.5px;
+  text-align: center;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-subtle);
+  opacity: 0.75;
+}
+
+/* ---------- Technical List ---------- */
+.techList {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .composeLayout { grid-template-columns: 1fr; }
+  .composeSide { position: static; }
+  .livePanel { max-height: none; }
+  .composePreview { max-height: 70vh; }
+}
+@media (max-width: 850px) {
+  main { padding: 12px 12px 24px; }
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 1 0 auto; padding: 9px 12px; font-size: 13px; }
+  .grid2 { grid-template-columns: 1fr; }
+  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .queue, .library { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); }
+  .resourceRow { grid-template-columns: 44px minmax(100px, 1fr) auto; }
+  .resourceRow select { grid-column: 1 / -1; }
+  .buttonSlots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .top { padding: 10px 12px; }
+  .panel { padding: 14px; }
+  .fields.two { grid-template-columns: 1fr; }
+  .styleChoices { grid-template-columns: 1fr; }
+  .accountHeader { grid-template-columns: 110px minmax(150px, 1fr); }
+  .accountRank { grid-column: 1 / -1; max-height: 170px; }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brandWrap">
+      <div class="brandLogo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="url(#brandGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="100%" stop-color="#fbbf24"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 2L4 6v6c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V6l-8-4z"/>
+          <path d="M12 7l3 5-3 5-3-5 3-5z"/>
+        </svg>
+      </div>
+      <div>
+        <h1>AOV Skin Studio</h1>
+        <div class="sub">Cắt skin · Quản lý thư viện · Ghép ảnh tài khoản · Xuất PNG độ nét cao</div>
       </div>
     </div>
-    <p style="margin:0 0 10px; font-size:12.5px; color:#94a3b8;">
-      Chọn các mục muốn hiển thị trên poster (tối đa 5 mục). Có thể tìm nhanh bên dưới hoặc thêm ảnh trực tiếp; để trống tất cả thì khu vực này tự bỏ qua.
-    </p>
+    <div class="headerMeta">
+      <span class="badge good"><span class="badgeDot" aria-hidden="true"></span>Sony 2560 × 1096</span>
+      <span class="badge"><span class="badgeDot" aria-hidden="true"></span>IndexedDB Local</span>
+    </div>
+  </header>
 
-    <!-- Thanh hiển thị các mục đã chọn -->
-    <div class="kv2-selected-bar" id="kv2SelectedBar">
-      <span class="kv2-empty-badge">Chưa chọn mục nào</span>
+  <nav class="tabs" aria-label="Điều hướng chính">
+    <button class="tab active" data-tab="crop">
+      <span class="tabStep">01</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+      <span>Nhập &amp; cắt</span>
+    </button>
+    <button class="tab" data-tab="library">
+      <span class="tabStep">02</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Thư viện skin</span>
+    </button>
+    <button class="tab" data-tab="compose">
+      <span class="tabStep">03</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span>Ghép ảnh</span>
+    </button>
+    <button class="tab" data-tab="backup">
+      <span class="tabStep">04</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+      <span>Sao lưu &amp; cài đặt</span>
+    </button>
+  </nav>
+
+  <section id="tab-crop">
+    <div class="panel">
+      <div class="between">
+        <div>
+          <h2 class="sectionTitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+            Nhập screenshot và cắt skin
+          </h2>
+          <div class="hint">Mỗi screenshot tương ứng một skin. Preset mặc định: X=193, Y=356, rộng=255, cao=392 px. Có thể chỉnh bằng ô số hoặc con lăn.</div>
+        </div>
+        <label class="btn primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Chọn ảnh từ thiết bị
+          <input id="screens" type="file" accept="image/*" multiple hidden>
+        </label>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div>
+          <div class="preview" id="cropPreview"><span class="hint">Chọn screenshot để xem vùng cắt</span></div>
+          <div class="stats"><span id="sourceDim">Chưa có ảnh</span><span id="cropDim">Crop: 255 × 392 px</span><span id="cropStatus"></span></div>
+        </div>
+        <div>
+          <h3 class="sectionTitle" style="font-size:14.5px;margin-bottom:10px">Thông số vùng cắt (pixel ảnh nguồn)</h3>
+          <div class="fields">
+            <div class="field"><label>X</label><input id="cx" type="number" value="193" min="0"></div>
+            <div class="field"><label>Y</label><input id="cy" type="number" value="356" min="0"></div>
+            <div class="field"><label>Chiều rộng</label><input id="cw" type="number" value="255" min="1"></div>
+            <div class="field"><label>Chiều cao</label><input id="ch" type="number" value="392" min="1"></div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn" id="cropReset">Khôi phục preset cơ bản</button>
+            <button class="btn" id="cropApply">Cập nhật xem trước</button>
+          </div>
+          <p class="hint" style="margin:10px 0">Con lăn trên từng ô: 1 px; Shift + lăn: 5 px; Ctrl + lăn: 10 px. Khung cắt lấy phần bên trong viền vàng, không lấy viền. Nếu ảnh nguồn không đúng 2560 × 1096, kiểm tra lại trước khi cắt.</p>
+          <div class="bar"></div>
+          <div class="field">
+            <label>Tên tướng / tên skin (áp dụng ảnh đang chọn)</label>
+            <input id="cropName" type="text" placeholder="Ví dụ: Hayate – Dimension Breaker">
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn primary" id="saveCrop">Cắt ảnh đang chọn vào thư viện</button>
+            <button class="btn" id="saveAllCrop">Cắt tất cả screenshot vào thư viện</button>
+            <button class="btn" id="exportCropZip">Xuất crop ZIP để upscale</button>
+          </div>
+          <div class="hint" id="cropMessage" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="between">
+        <h3 class="sectionTitle" style="margin:0">Danh sách screenshot chờ cắt</h3>
+        <div class="row">
+          <span class="badge" id="shotCount">0 ảnh</span>
+          <button class="btn danger btnCompact" id="clearShots">Xóa ảnh đã chọn</button>
+        </div>
+      </div>
+      <div class="row" style="margin:10px 0">
+        <label class="check"><input id="selectAllShots" type="checkbox"> Chọn tất cả</label>
+        <span class="hint" id="shotSelectedCount">Đã chọn 0 ảnh</span>
+      </div>
+      <div id="shotQueue" class="queue"></div>
+    </div>
+  </section>
+
+  <section id="tab-library" class="hidden">
+    <div class="panel">
+      <div class="between">
+        <div>
+          <h2 class="sectionTitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            Thư viện skin
+          </h2>
+          <div class="hint">Ảnh gốc và ảnh upscale được lưu riêng. Ảnh upscale sẽ được dùng khi ghép thành phẩm.</div>
+        </div>
+        <div class="row">
+          <label class="btn">＋ Nhập ảnh đã cắt<input id="croppedFiles" type="file" accept="image/*" multiple hidden></label>
+          <label class="btn primary">＋ Nhập ảnh upscale<input id="upscaledFiles" type="file" accept="image/*" multiple hidden></label>
+          <button class="btn" id="refreshLib">Làm mới</button>
+        </div>
+      </div>
+      <div class="fields two" style="margin:14px 0 10px">
+        <div class="field"><label>Tìm theo mã / tên skin</label><input id="searchLib" type="text" placeholder="skin_0001, Hayate..."></div>
+        <div class="field"><label>Lọc trạng thái</label><select id="filterLib"><option value="all">Tất cả</option><option value="pending">Chờ upscale</option><option value="done">Đã upscale</option></select></div>
+      </div>
+      <div class="stats" id="libStats"></div>
+      <div class="row" style="margin:10px 0">
+        <label class="check"><input id="selectAllLibrary" type="checkbox"> Chọn tất cả ảnh đang hiển thị</label>
+        <span class="hint" id="librarySelectedCount">Đã chọn 0 skin</span>
+        <button class="btn btnCompact" id="markSelectedPending">Đưa ảnh đã chọn vào danh sách crop chờ upscale</button>
+        <button class="btn danger btnCompact" id="deleteSelectedLibrary">Xóa skin đã chọn</button>
+      </div>
+      <div id="libraryGrid" class="library" style="margin-top:10px"></div>
+      <div class="hint" id="importMessage" style="margin-top:9px"></div>
+    </div>
+  </section>
+
+  <section id="tab-compose" class="hidden">
+    <div class="composeLayout">
+      <div class="composeControls">
+        <div class="panel">
+          <div class="between">
+            <div>
+              <h2 class="sectionTitle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                Khu vực 1 – Ảnh ingame
+              </h2>
+              <div class="hint">Ảnh chụp tổng thể tài khoản trong game. Luôn giữ nguyên tỷ lệ gốc theo chiều ngang của khung ghép; có thể tắt hiển thị để chỉ xuất Khu vực 2 &amp; 3.</div>
+            </div>
+            <div class="row">
+              <label class="btn btnCompact">＋ Chọn ảnh ingame<input id="ingameImage" type="file" accept="image/*" hidden></label>
+              <button class="btn danger btnCompact" id="clearIngame" type="button">Xóa ảnh ingame</button>
+            </div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <label class="check"><input id="showIngame" type="checkbox" checked> Hiển thị Khu vực 1 trong ảnh xuất</label>
+          </div>
+          <div id="ingamePreview" class="preview" style="margin-top:10px;min-height:92px"><span class="hint">Chưa chọn ảnh ingame</span></div>
+        </div>
+
+        <div class="panel" id="section-kv2">
+          <div class="kv2-header">
+            <h2 class="sectionTitle" style="margin:0;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Khu vực 2 – Nút bấm + thông báo hạ
+            </h2>
+            <div class="row" style="gap:6px;">
+              <button type="button" class="btn danger btnCompact hidden" id="kv2ClearBtn">Bỏ chọn tất cả</button>
+              <button type="button" class="btn danger btnCompact" id="kv2DeleteBtn">Xóa ảnh</button>
+              <label class="btn btnCompact">
+                ＋ Thêm ảnh
+                <input type="file" id="kv2UploadInput" accept="image/*" multiple hidden>
+              </label>
+            </div>
+          </div>
+          <p class="hint" style="margin:4px 0 10px;">
+            Chọn các mục muốn hiển thị trên poster (tối đa 5 mục). Có thể tìm nhanh bên dưới hoặc thêm ảnh trực tiếp; để trống tất cả thì khu vực này tự bỏ qua.
+          </p>
+          <div class="kv2-selected-bar" id="kv2SelectedBar">
+            <span class="kv2-empty-badge">Chưa chọn mục nào</span>
+          </div>
+          <input type="text" id="kv2SearchInput" class="kv2-search-input" placeholder="Tìm hiệu ứng hạ, nút bấm..." autocomplete="off">
+          <div class="kv2-grid" id="kv2CardGrid"></div>
+        </div>
+
+        <div class="panel">
+          <h2 class="sectionTitle" style="margin-bottom:10px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Khu vực 3 – Thông tin tài khoản
+          </h2>
+          <div class="fields two">
+            <div class="field"><label>Tên người chơi</label><input id="playerName" type="text" placeholder="Tên tài khoản"></div>
+            <div class="field"><label>Cấp VIP</label><select id="vipLevel"><option value="0">Không hiển thị VIP</option></select></div>
+            <div class="field"><label>Số tướng</label><input id="heroCount" type="number" min="0" placeholder="180"></div>
+            <div class="field"><label>Số trang phục</label><input id="skinCount" type="number" min="0" placeholder="1000"></div>
+            <div class="field">
+              <label>Ảnh Avatar</label>
+              <input id="avatarImage" type="file" accept="image/*">
+              <div class="row" style="margin-top:8px">
+                <img id="avatarPreview" class="avatarPreview" alt="Xem trước avatar">
+                <button class="btn danger btnCompact" id="clearAvatar" type="button">Xóa Avatar</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Ảnh rank + thống kê (tự chụp/cắt)</label>
+              <input id="rankImage" type="file" accept="image/*">
+              <div class="row" style="margin-top:8px">
+                <button class="btn danger btnCompact" id="clearRank" type="button">Xóa ảnh rank</button>
+              </div>
+            </div>
+          </div>
+          <div class="hint" style="margin-top:8px">Ảnh rank là ảnh tổng hợp người dùng tự chụp/cắt (rank hiện tại, lịch sử, cúp vô địch, số trận, tỷ lệ thắng, uy tín). Avatar, ảnh rank và ảnh ingame được lưu riêng.</div>
+          <div id="rankPreview" class="preview" style="margin-top:10px;min-height:76px"><span class="hint">Chưa chọn ảnh rank</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="between">
+            <h2 class="sectionTitle" style="margin:0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              Vật phẩm tài khoản
+            </h2>
+            <span class="hint">Tự thay đổi theo ảnh vật phẩm đã nhập vào thư viện tài nguyên.</span>
+          </div>
+          <div class="itemFields" id="itemCountFields"><span class="hint">Đang tải danh sách vật phẩm…</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="between">
+            <div>
+              <h2 class="sectionTitle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                Skin đã upscale – chọn ảnh đưa vào thành phẩm
+              </h2>
+              <div class="hint">Không giới hạn cứng số skin mỗi hàng; người dùng tự chỉnh. Có thể kéo thả để đổi thứ tự.</div>
+            </div>
+            <div class="row">
+              <button class="btn btnCompact" id="selectAllSkins">Chọn tất cả ảnh đã upscale</button>
+              <button class="btn danger btnCompact" id="clearSelection">Bỏ chọn</button>
+            </div>
+          </div>
+          <div class="field" style="margin:12px 0 8px">
+            <label>Danh sách skin muốn ghép – có thể nhập nhiều tên cùng lúc</label>
+            <textarea id="skinNameQuery" rows="3" placeholder="Hayate thứ nguyên vệ thần&#10;Veres ECHO&#10;Tuxedo Mask"></textarea>
+          </div>
+          <div class="row">
+            <button class="btn primary btnCompact" id="matchSkinNames">Tìm và chọn skin</button>
+            <span class="hint" id="skinMatchMessage">Không cần đúng dấu hoặc đúng 100% tên; có thể ghi mỗi skin một dòng.</span>
+          </div>
+          <div class="fields two" style="margin:12px 0 10px">
+            <div class="field">
+              <label>Mức độ nét nhanh (khi xuất PNG)</label>
+              <select id="tilePresetSelect">
+                <option value="380">380 px (Nhẹ)</option>
+                <option value="510" selected>510 px (Nét 2x · Khuyên dùng)</option>
+                <option value="638">638 px (Siêu nét 50%)</option>
+                <option value="850">850 px (Cực nét)</option>
+                <option value="1275">1275 px (Gốc Upscayl 100%)</option>
+                <option value="custom">Tùy chỉnh theo ô px bên cạnh</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Chiều rộng ô skin xuất PNG (px)</label>
+              <input id="tileWidth" type="number" min="180" max="1275" value="510">
+            </div>
+          </div>
+          <div class="fields two" style="margin:0 0 8px">
+            <div class="field"><label>Số cột N</label><input id="perRow" type="number" min="4" max="100" value="10" disabled></div>
+            <div class="field" style="display:flex;flex-direction:column;justify-content:flex-end">
+              <label class="check" style="padding:8px 0"><input id="autoColumns" type="checkbox" checked> Tự động chia số cột theo số lượng skin</label>
+            </div>
+          </div>
+          <div class="hint">Mặc định: ≤20 skin khoảng 10 cột; 21–50 skin khoảng 13 cột; trên 50 skin khoảng 16 cột. Tắt tự động để tự nhập N (tối thiểu 4 cột).</div>
+          <div class="simBox">
+            <div class="fields two">
+              <div class="field"><label>Số skin giả định trên bố cục (tùy chọn)</label><input id="simulatedSkinCount" type="number" min="0" max="5000" placeholder="Để trống = dùng số skin thật đã chọn"></div>
+              <div class="field">
+                <label>Kiểu hiển thị lưới skin</label>
+                <select id="skinLayoutStyle">
+                  <option value="styleB">Kiểu B – Liền mạch không vách dọc (Full skin)</option>
+                  <option value="styleA">Kiểu A – Khung ô mẫu (Khi thiếu skin / thử bố cục)</option>
+                </select>
+              </div>
+            </div>
+            <div class="hint" id="layoutStyleHint" style="margin-top:8px">Đang dùng Kiểu B (liền mạch). Nhập số skin giả định nếu bạn muốn xem thử kích thước ô khi bộ sưu tập có 100–500+ skin.</div>
+          </div>
+
+          <div id="composeGridAnchor"></div>
+          <div id="composeGridWrap" class="composeGridWrap">
+            <div class="composeToolbar">
+              <div class="composeToolbarRow">
+                <input id="composeSearchInput" class="composeSearchInput" type="text" placeholder="Tìm nhanh theo mã / tên skin…" autocomplete="off">
+                <div class="composePillGroup" id="composeFilterGroup">
+                  <button type="button" class="composePill active" data-filter="all">Tất cả</button>
+                  <button type="button" class="composePill" data-filter="selected">Đã chọn</button>
+                  <button type="button" class="composePill" data-filter="unselected">Chưa chọn</button>
+                </div>
+                <button type="button" class="composeExpandBtn" id="openComposeModalBtn" title="Mở rộng toàn màn hình để dễ kéo thả và hoán đổi">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  Mở rộng
+                </button>
+              </div>
+              <div class="composeToolbarRow">
+                <span class="muted" style="font-size:11.5px">Cỡ thẻ:</span>
+                <div class="composePillGroup" id="composeDensityGroup">
+                  <button type="button" class="composePill active" data-density="auto" title="Tự động điều chỉnh theo tổng số skin đã upscale">Tự động</button>
+                  <button type="button" class="composePill" data-density="large">Lớn</button>
+                  <button type="button" class="composePill" data-density="medium">Vừa</button>
+                  <button type="button" class="composePill" data-density="small">Nhỏ</button>
+                  <button type="button" class="composePill" data-density="tiny">Siêu gọn</button>
+                </div>
+                <span class="hint" id="composeDensityHint" style="margin-left:auto"></span>
+              </div>
+            </div>
+            <div id="composeGrid" class="density-medium"></div>
+            <div class="stats" id="composeStats"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="composeSide">
+        <div class="panel livePanel">
+          <div class="between">
+            <div>
+              <h2 class="sectionTitle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Xem trước kết quả
+              </h2>
+              <div class="hint">Bản xem trước dùng độ phân giải nhẹ để mượt máy; Xuất PNG giữ đúng độ nét bạn chọn.</div>
+            </div>
+            <span class="badge warn" id="liveStatus">Chưa tạo xem trước</span>
+          </div>
+
+          <div class="row" style="margin:12px 0;align-items:flex-end">
+            <div class="field" style="flex:1;min-width:170px">
+              <label>Chế độ xuất</label>
+              <select id="exportMode">
+                <option value="single">Một ảnh dài duy nhất</option>
+                <option value="split2">Chia thành 2 ảnh tương đối đều</option>
+                <option value="split3">Chia thành 3 ảnh tương đối đều</option>
+              </select>
+            </div>
+            <button class="btn primary" id="generatePreviewBtn" type="button" style="height:37px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              Tạo ảnh xem trước
+            </button>
+          </div>
+
+          <div id="compositePreview" class="composePreview">
+            <span class="hint">Nhập thông tin hoặc chọn skin xong, bấm <b>“Tạo ảnh xem trước”</b> để hiển thị kết quả mới nhất trên bàn làm việc.</span>
+          </div>
+
+          <div class="liveActionBar">
+            <div class="row" style="gap:8px">
+              <button class="btn btnCompact" id="toggleSwap" title="Bật/tắt hoán đổi hai skin">⇄ Hoán đổi vị trí: Tắt</button>
+              <span class="badge" id="swapStatus">Đang tắt</span>
+            </div>
+            <button class="btn primary" id="exportComposite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Xuất PNG
+            </button>
+          </div>
+          <div class="hint" style="margin-top:8px" id="composeMessage">Bấm “Tạo ảnh xem trước” để xem bố cục hoặc bấm “Xuất PNG” trực tiếp.</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-backup" class="hidden">
+    <div class="panel">
+      <h2 class="sectionTitle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Thư viện tài nguyên dùng chung
+      </h2>
+      <p class="hint" style="margin:4px 0 12px">Đây là thư viện có thể cập nhật bất cứ lúc nào. Bạn có thể nhập ZIP, thêm từng ảnh mới, thay ảnh cũ hoặc xóa tài nguyên không còn dùng. Không cần cố định số lượng vật phẩm, cấp VIP hay skin.</p>
+      <div class="row" style="align-items:center;flex-wrap:wrap">
+        <label class="btn primary">Nhập / cập nhật bằng ZIP<input id="resourceZip" type="file" accept=".zip,application/zip" hidden></label>
+        <label class="btn">Thêm ảnh trực tiếp<input id="resourceFiles" type="file" accept="image/png,image/webp,image/jpeg" multiple hidden></label>
+        <select id="resourceAddGroup" style="max-width:240px">
+          <option value="auto">Tự nhận diện theo tên</option>
+          <option value="vip">Ảnh VIP</option>
+          <option value="items">Vật phẩm</option>
+          <option value="hero">Biểu tượng số tướng (mũ tím)</option>
+          <option value="skin">Biểu tượng số trang phục (giáp vàng)</option>
+          <option value="buttons">Nút bấm + thông báo hạ</option>
+          <option value="other">Khác / chưa phân loại</option>
+        </select>
+      </div>
+      <div id="resourceMessage" class="hint" style="margin-top:9px">Có thể nhập ZIP chỉ chứa các ảnh nằm ngay trong thư mục gốc; website sẽ đọc cả thư mục con, tự nhận diện theo tên và cho phép sửa nhóm thủ công. Nếu không nhận diện tên, ảnh vẫn được nhập vào nhóm Khác.</div>
+      <div id="resourceStats" class="stats"></div>
+      <div class="bar"></div>
+      <div class="between" style="margin:8px 0">
+        <h3 style="margin:0;font-size:14.5px">Các tài nguyên đã lưu</h3>
+        <span class="hint">Danh sách hiển thị ảnh thu nhỏ nhẹ để tránh lag; file gốc độ phân giải cao vẫn được giữ nguyên 100% khi xuất PNG.</span>
+      </div>
+      <div id="resourceManager" class="grid"></div>
+      <p class="hint" style="margin:10px 0 0">Mẹo: tên file có thể có dấu, không dấu, viết liền hoặc viết tắt. Nếu website chưa tự nhận diện đúng, hãy đổi nhóm ngay trong danh sách này. Khi nhập lại ảnh có cùng nhóm và tên, website sẽ cập nhật ảnh cũ thay vì tạo bản trùng.</p>
     </div>
 
-    <!-- Thanh tìm kiếm nhanh -->
-    <input
-      type="text"
-      id="kv2SearchInput"
-      class="kv2-search-input"
-      placeholder="Tìm hiệu ứng hạ, nút bấm..."
-      autocomplete="off"
-    />
-
-    <!-- Lưới thẻ cuộn chọn trực tiếp -->
-    <div class="kv2-grid" id="kv2CardGrid"></div>
-  </div>
-  <div class="panel"><h2 class="sectionTitle">Khu vực 3 – Thông tin tài khoản</h2>
-   <div class="fields two">
-    <div class="field"><label>Tên người chơi</label><input id="playerName" type="text" placeholder="Tên tài khoản"></div>
-    <div class="field"><label>Cấp VIP</label><select id="vipLevel"><option value="0">Không hiển thị VIP</option></select></div>
-    <div class="field"><label>Số tướng</label><input id="heroCount" type="number" min="0" placeholder="180"></div>
-    <div class="field"><label>Số trang phục</label><input id="skinCount" type="number" min="0" placeholder="1000"></div>
-    <div class="field"><label>Ảnh Avatar</label><input id="avatarImage" type="file" accept="image/*"><div class="row" style="margin-top:6px"><img id="avatarPreview" class="avatarPreview" alt="Xem trước avatar"><button class="btn danger" id="clearAvatar" type="button">Xóa Avatar</button></div></div>
-    <div class="field"><label>Ảnh rank + thống kê (tự chụp/cắt)</label><input id="rankImage" type="file" accept="image/*"><div class="row" style="margin-top:6px"><button class="btn danger" id="clearRank" type="button">Xóa ảnh rank</button></div></div>
-   </div>
-   <div class="hint" style="margin-top:8px">Ảnh rank là ảnh tổng hợp người dùng tự chụp/cắt (rank hiện tại, lịch sử, cúp vô địch, số trận, tỷ lệ thắng, uy tín). Avatar, ảnh rank và ảnh ingame được lưu riêng.</div>
-   <div id="rankPreview" class="preview" style="margin-top:10px;min-height:70px"><span class="hint">Chưa chọn ảnh rank</span></div>
-  </div>
-  <div class="panel"><div class="between"><h2 class="sectionTitle">Vật phẩm tài khoản</h2><span class="hint">Tự thay đổi theo ảnh vật phẩm đã nhập vào thư viện tài nguyên.</span></div><div class="itemFields" id="itemCountFields"><span class="hint">Đang tải danh sách vật phẩm…</span></div></div>
-  <div class="panel"><div class="between"><div><h2 class="sectionTitle">Skin đã upscale – chọn ảnh đưa vào thành phẩm</h2><div class="hint">Không giới hạn cứng số skin mỗi hàng; người dùng tự chỉnh. Có thể kéo thả để đổi thứ tự.</div></div><div class="row"><button class="btn" id="selectAllSkins">Chọn tất cả ảnh đã upscale</button><button class="btn" id="clearSelection">Bỏ chọn</button></div></div>
-   <div class="field" style="margin:10px 0"><label>Danh sách skin muốn ghép – có thể nhập nhiều tên cùng lúc</label><textarea id="skinNameQuery" rows="4" placeholder="Hayate thứ nguyên vệ thần
-Veres ECHO
-Tuxedo Mask"></textarea></div><div class="row"><button class="btn primary" id="matchSkinNames">Tìm và chọn skin</button><span class="hint" id="skinMatchMessage">Không cần đúng dấu hoặc đúng 100% tên; có thể ghi mỗi skin một dòng.</span></div>
-   <div class="fields two" style="margin:10px 0">
-    <div class="field"><label>Mức độ nét nhanh (khi xuất PNG)</label><select id="tilePresetSelect"><option value="380">380 px (Nhẹ)</option><option value="510" selected>510 px (Nét 2x · Khuyên dùng)</option><option value="638">638 px (Siêu nét 50%)</option><option value="850">850 px (Cực nét)</option><option value="1275">1275 px (Gốc Upscayl 100%)</option><option value="custom">Tùy chỉnh theo ô px bên cạnh</option></select></div>
-    <div class="field"><label>Chiều rộng ô skin xuất PNG (px)</label><input id="tileWidth" type="number" min="180" max="1275" value="510"></div>
-   </div>
-   <div class="fields two" style="margin:0 0 10px">
-    <div class="field"><label>Số cột N</label><input id="perRow" type="number" min="4" max="100" value="10" disabled></div>
-    <div class="field" style="display:flex;flex-direction:column;justify-content:flex-end"><label class="check" style="padding:9px 0"><input id="autoColumns" type="checkbox" checked> Tự động chia số cột theo số lượng skin</label></div>
-   </div>
-   <div class="hint">Mặc định: ≤20 skin khoảng 10 cột; 21–50 skin khoảng 13 cột; trên 50 skin khoảng 16 cột. Tắt tự động để tự nhập N (tối thiểu 4 cột).</div>
-   <div class="simBox">
-    <div class="fields two">
-     <div class="field"><label>Số skin giả định trên bố cục (tùy chọn)</label><input id="simulatedSkinCount" type="number" min="0" max="5000" placeholder="Để trống = dùng số skin thật đã chọn"></div>
-     <div class="field"><label>Kiểu hiển thị lưới skin</label><select id="skinLayoutStyle"><option value="styleB">Kiểu B – Liền mạch không vách dọc (Full skin)</option><option value="styleA">Kiểu A – Khung ô mẫu (Khi thiếu skin / thử bố cục)</option></select></div>
+    <div class="panel">
+      <h2 class="sectionTitle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Sao lưu và khôi phục thư viện
+      </h2>
+      <p class="hint" style="margin:4px 0 12px">Thư viện lưu trong IndexedDB của trình duyệt trên thiết bị này. Nếu xóa dữ liệu trình duyệt hoặc đổi máy, hãy tải bản sao lưu ZIP và cất ở nơi an toàn.</p>
+      <div class="row">
+        <button class="btn primary" id="backupBtn">Tải bản sao lưu ZIP</button>
+        <label class="btn">Khôi phục từ ZIP<input id="restoreFile" type="file" accept=".zip,application/zip" hidden></label>
+      </div>
+      <div id="backupMessage" class="hint" style="margin-top:9px"></div>
     </div>
-    <div class="hint" id="layoutStyleHint" style="margin-top:7px">Đang dùng Kiểu B (liền mạch). Nhập số skin giả định nếu bạn muốn xem thử kích thước ô khi bộ sưu tập có 100–500+ skin.</div>
-   </div>
-   <div id="composeGrid" class="library" style="margin-top:10px;max-height:420px"></div><div class="stats" id="composeStats"></div>
-  </div>
- </div>
- <div class="composeSide"><div class="panel livePanel"><div class="between"><div><h2 class="sectionTitle">Xem trước kết quả</h2><div class="hint">Xem trước hiển thị ở độ phân giải nhẹ để mượt máy; khi bấm Xuất PNG sẽ dựng đúng độ nét đã chọn.</div></div><span class="badge warn" id="liveStatus">Chưa tạo xem trước</span></div>
-  <div class="row" style="margin:10px 0;align-items:flex-end">
-   <div class="field" style="flex:1;min-width:170px"><label>Chế độ xuất</label><select id="exportMode"><option value="single">Một ảnh dài duy nhất</option><option value="split2">Chia thành 2 ảnh tương đối đều</option><option value="split3">Chia thành 3 ảnh tương đối đều</option></select></div>
-   <button class="btn primary" id="generatePreviewBtn" type="button" style="height:38px;font-weight:700">🔄 Tạo ảnh xem trước</button>
-  </div>
-  <div id="compositePreview" class="composePreview"><span class="hint">Nhập thông tin hoặc chọn skin xong, bấm <b>“Tạo ảnh xem trước”</b> để hiển thị kết quả mới nhất.</span></div>
-  <div class="row" style="margin-top:10px"><button class="btn" id="toggleSwap" title="Bật/tắt hoán đổi hai skin">⇄ Hoán đổi vị trí: Tắt</button><span class="badge" id="swapStatus">Đang tắt</span><span class="hint">Bật rồi bấm lần lượt hai skin; chế độ chỉ tắt khi bạn tự bấm nút lần nữa.</span></div>
-  <div class="row" style="margin-top:10px"><button class="btn primary" id="exportComposite">↓ Xuất PNG</button><span class="hint" id="composeMessage">Bấm “Tạo ảnh xem trước” để xem bố cục hoặc bấm “Xuất PNG” trực tiếp.</span></div>
- </div></div>
-</div>
-</section>
-<section id="tab-backup" class="hidden">
-<div class="panel"><h2 class="sectionTitle">Thư viện tài nguyên dùng chung</h2>
-<p class="hint">Đây là thư viện có thể cập nhật bất cứ lúc nào. Bạn có thể nhập ZIP, thêm từng ảnh mới, thay ảnh cũ hoặc xóa tài nguyên không còn dùng. Không cần cố định số lượng vật phẩm, cấp VIP hay skin.</p>
-<div class="row" style="align-items:center;flex-wrap:wrap">
-<label class="btn primary">Nhập / cập nhật bằng ZIP<input id="resourceZip" type="file" accept=".zip,application/zip" hidden></label>
-<label class="btn">Thêm ảnh trực tiếp<input id="resourceFiles" type="file" accept="image/png,image/webp,image/jpeg" multiple hidden></label>
-<select id="resourceAddGroup" style="max-width:240px">
-<option value="auto">Tự nhận diện theo tên</option><option value="vip">Ảnh VIP</option><option value="items">Vật phẩm</option><option value="hero">Biểu tượng số tướng (mũ tím)</option><option value="skin">Biểu tượng số trang phục (giáp vàng)</option><option value="buttons">Nút bấm + thông báo hạ</option><option value="other">Khác / chưa phân loại</option>
-</select></div>
-<div id="resourceMessage" class="hint" style="margin-top:8px">Có thể nhập ZIP chỉ chứa các ảnh nằm ngay trong thư mục gốc; website sẽ đọc cả thư mục con, tự nhận diện theo tên và cho phép sửa nhóm thủ công. Nếu không nhận diện tên, ảnh vẫn được nhập vào nhóm Khác.</div>
-<div id="resourceStats" class="stats"></div>
-<div class="bar"></div><div class="between" style="margin:8px 0"><h3 style="margin:0">Các tài nguyên đã lưu</h3><span class="hint">Danh sách hiển thị ảnh thu nhỏ nhẹ để tránh lag; file gốc độ phân giải cao vẫn được giữ nguyên 100% khi xuất PNG.</span></div><div id="resourceManager" class="grid"></div>
-<p class="hint">Mẹo: tên file có thể có dấu, không dấu, viết liền hoặc viết tắt. Nếu website chưa tự nhận diện đúng, hãy đổi nhóm ngay trong danh sách này. Khi nhập lại ảnh có cùng nhóm và tên, website sẽ cập nhật ảnh cũ thay vì tạo bản trùng.</p></div>
-<div class="panel"><h2 class="sectionTitle">Sao lưu và khôi phục thư viện</h2><p class="hint">Thư viện lưu trong IndexedDB của trình duyệt trên thiết bị này. Nếu xóa dữ liệu trình duyệt hoặc đổi máy, hãy tải bản sao lưu ZIP và cất ở nơi an toàn.</p><div class="row"><button class="btn primary" id="backupBtn">Tải bản sao lưu ZIP</button><label class="btn">Khôi phục từ ZIP<input id="restoreFile" type="file" accept=".zip,application/zip" hidden></label></div><div id="backupMessage" class="hint" style="margin-top:9px"></div></div>
-<div class="panel"><h2 class="sectionTitle">Quản lý dữ liệu</h2><div class="stats" id="storageStats"></div><div class="bar"></div><p class="warn">Xóa toàn bộ thư viện skin sẽ xóa ảnh gốc và ảnh upscale đang lưu trên trình duyệt này. Tài nguyên dùng chung và thông tin tài khoản vẫn được giữ lại. Hãy sao lưu trước.</p><button class="btn danger" id="deleteLibrary">Xóa toàn bộ thư viện</button></div>
-<div class="panel"><h2 class="sectionTitle">Thông tin kỹ thuật</h2><ul class="hint"><li>Ảnh gốc sau crop và ảnh upscale được lưu riêng, không tự giảm kích thước khi nhập.</li><li>PNG không bị chuyển sang JPEG.</li><li>Ảnh ghép giữ tỷ lệ ảnh skin, không kéo méo.</li><li>Không có máy chủ riêng: dữ liệu lưu trên trình duyệt bằng IndexedDB.</li><li>ZIP dùng JSZip tải từ CDN; cần kết nối Internet khi nhập ZIP, sao lưu/khôi phục hoặc xuất nhiều ảnh thành ZIP.</li></ul></div>
-</section>
-<div class="footer">AOV Skin Studio · Bản ứng dụng cục bộ thử nghiệm. Hãy sao lưu thư viện định kỳ.</div>
+
+    <div class="panel">
+      <h2 class="sectionTitle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+        Quản lý dữ liệu
+      </h2>
+      <div class="stats" id="storageStats"></div>
+      <div class="bar"></div>
+      <p class="warn" style="margin:0 0 12px;font-size:13px">Xóa toàn bộ thư viện skin sẽ xóa ảnh gốc và ảnh upscale đang lưu trên trình duyệt này. Tài nguyên dùng chung và thông tin tài khoản vẫn được giữ lại. Hãy sao lưu trước.</p>
+      <button class="btn danger" id="deleteLibrary">Xóa toàn bộ thư viện</button>
+    </div>
+
+    <div class="panel">
+      <h2 class="sectionTitle">Thông tin kỹ thuật</h2>
+      <ul class="hint techList">
+        <li>Ảnh gốc sau crop và ảnh upscale được lưu riêng, không tự giảm kích thước khi nhập.</li>
+        <li>PNG không bị chuyển sang JPEG.</li>
+        <li>Ảnh ghép giữ tỷ lệ ảnh skin, không kéo méo.</li>
+        <li>Không có máy chủ riêng: dữ liệu lưu trên trình duyệt bằng IndexedDB.</li>
+        <li>ZIP dùng JSZip tải từ CDN; cần kết nối Internet khi nhập ZIP, sao lưu/khôi phục hoặc xuất nhiều ảnh thành ZIP.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer">AOV Skin Studio · Dark Studio Edition · Dữ liệu lưu cục bộ trên trình duyệt — hãy sao lưu thư viện định kỳ.</footer>
 </main>
+
+<div id="composeModalBackdrop" class="composeModalBackdrop hidden" role="dialog" aria-modal="true" aria-label="Sắp xếp lưới skin toàn màn hình">
+  <div class="composeModal">
+    <div class="composeModalHead">
+      <div>
+        <h2 class="sectionTitle" style="margin:0">Sắp xếp &amp; chọn skin đã upscale</h2>
+        <div class="hint">Kéo thả thẻ để đổi vị trí hoặc bật Hoán đổi để bấm lần lượt 2 skin. Nhấn Esc để đóng.</div>
+      </div>
+      <div class="row" style="gap:6px">
+        <button type="button" class="btn btnCompact" id="modalToggleSwap">⇄ Hoán đổi vị trí: Tắt</button>
+        <button type="button" class="btn btnCompact" id="modalSelectAll">Chọn tất cả</button>
+        <button type="button" class="btn danger btnCompact" id="modalClearSelection">Bỏ chọn</button>
+        <button type="button" class="btn primary btnCompact" id="closeComposeModalBtn">× Đóng</button>
+      </div>
+    </div>
+    <div class="composeModalBody" id="composeModalBody"></div>
+  </div>
+</div>
 <script>
 const $=id=>document.getElementById(id);const DB='AOVSkinStudioDB',STORE='skins',META='meta';let db,shots=[],shotIndex=0,selectedLibraryIds=new Set(),profileBlob=null,avatarBlob=null,rankBlob=null,ingameBlob=null,featured=[],selectedIds=new Set(),lastCanvases=[],resources=[],buttonSelections={},swapMode=false,swapFirst=null;const DEFAULT={x:193,y:356,w:255,h:392};let crop={...DEFAULT};
 function openDB(){return new Promise((res,rej)=>{const q=indexedDB.open(DB,2);q.onupgradeneeded=()=>{const d=q.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});if(!d.objectStoreNames.contains(META))d.createObjectStore(META,{keyPath:'key'});if(!d.objectStoreNames.contains('resources'))d.createObjectStore('resources',{keyPath:'id'})};q.onsuccess=()=>{db=q.result;res(db)};q.onerror=()=>rej(q.error)})}function tx(store,mode='readonly'){return db.transaction(store,mode).objectStore(store)}function req(p){return new Promise((res,rej)=>{p.onsuccess=()=>res(p.result);p.onerror=()=>rej(p.error)})}async function allSkins(){return await req(tx(STORE).getAll())}async function getSkin(id){return await req(tx(STORE).get(id))}async function putSkin(s){return req(tx(STORE,'readwrite').put(s))}async function delSkin(id){return req(tx(STORE,'readwrite').delete(id))}async function getMeta(k){return await req(tx(META).get(k))}async function putMeta(k,v){return req(tx(META,'readwrite').put({key:k,value:v}))}function nextId(list){let n=1;const used=new Set(list.map(s=>s.id));while(used.has('skin_'+String(n).padStart(4,'0')))n++;return 'skin_'+String(n).padStart(4,'0')}
@@ -347,10 +1795,79 @@ $('screens').onchange=async e=>{for(const f of [...e.target.files])if(f.type.sta
 async function fingerprintBlob(blob){const buf=await blob.arrayBuffer();if(window.crypto?.subtle){const hash=await crypto.subtle.digest('SHA-256',buf);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=2166136261;const bytes=new Uint8Array(buf);for(const b of bytes){h^=b;h=Math.imul(h,16777619)}return 'fnv_'+(h>>>0).toString(16)+'_'+bytes.length}
 async function findDuplicateSkin(blob){const fp=await fingerprintBlob(blob),all=await allSkins();for(const s of all){let old=s.fingerprint;if(!old&&s.originalBlob){old=await fingerprintBlob(s.originalBlob);s.fingerprint=old;await putSkin(s)}if(old===fp)return s}return null}
 let cropBusy=false;
-async function cropRecord(s){const c=cropVals();if(!c.w||!c.h||c.x+c.w>s.img.naturalWidth||c.y+c.h>s.img.naturalHeight)throw Error('Vùng crop vượt ngoài ảnh nguồn hoặc kích thước không hợp lệ: '+s.file.name);const cv=document.createElement('canvas');cv.width=c.w;cv.height=c.h;const ctx=cv.getContext('2d',{alpha:true});ctx.imageSmoothingEnabled=false;ctx.drawImage(s.img,c.x,c.y,c.w,c.h,0,0,c.w,c.h);const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));cv.width=cv.height=1;const fp=await fingerprintBlob(blob),dup=await findDuplicateSkin(blob);if(dup)return {duplicate:dup.id};const all=await allSkins(),id=nextId(all),rec={id,name:s.name||'',originalBlob:blob,upscaledBlob:null,originalWidth:c.w,originalHeight:c.h,upscaledWidth:0,upscaledHeight:0,fingerprint:fp,upscaleExportedAt:null,createdAt:Date.now(),order:all.length};await putSkin(rec);return {id}}
-$('saveCrop').onclick=async()=>{if(cropBusy||!shots[shotIndex])return;cropBusy=true;$('saveCrop').disabled=true;shots[shotIndex].name=$('cropName').value.trim();try{const result=await cropRecord(shots[shotIndex]);$('cropMessage').textContent=result.duplicate?'Ảnh này đã có trong thư viện ('+result.duplicate+'), không thêm bản trùng.':'Đã lưu '+result.id+' vào thư viện.';await renderLibrary();await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview()}catch(e){$('cropMessage').textContent=e.message}finally{cropBusy=false;$('saveCrop').disabled=false}};
-$('saveAllCrop').onclick=async()=>{if(cropBusy||!shots.length)return;cropBusy=true;$('saveAllCrop').disabled=true;let done=0,dups=0,errors=[];for(const s of shots){s.name=s.name||s.file.name.replace(/\.[^.]+$/,'');try{const result=await cropRecord(s);result.duplicate?dups++:done++}catch(e){errors.push(e.message)}}$('cropMessage').textContent=`Đã thêm ${done} ảnh mới; bỏ qua ${dups} ảnh trùng.`+(errors.length?' Lỗi: '+errors.join('; '):'');await renderLibrary();await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview();cropBusy=false;$('saveAllCrop').disabled=false};
-function imgThumb(blob){return blobURL(blob)}async function renderLibrary(){const list=await allSkins(),query=$('searchLib').value.toLowerCase(),filter=$('filterLib').value;const filtered=list.filter(s=>(s.id+' '+(s.name||'')).toLowerCase().includes(query)&&(filter==='all'||(filter==='done'?!!s.upscaledBlob:!s.upscaledBlob))).sort((a,b)=>(a.order??0)-(b.order??0));$('libStats').textContent=`Tổng ${list.length} skin · Đã upscale ${list.filter(s=>s.upscaledBlob).length} · Chờ upscale ${list.filter(s=>!s.upscaledBlob).length}`;const grid=$('libraryGrid');grid.innerHTML='';for(const s of filtered){const d=document.createElement('div');d.className='item selectable';const cb=document.createElement('input');cb.type='checkbox';cb.className='pickbox';cb.checked=selectedLibraryIds.has(s.id);cb.title='Chọn skin để xóa';cb.onchange=()=>{cb.checked?selectedLibraryIds.add(s.id):selectedLibraryIds.delete(s.id);updateLibrarySelection(filtered)};const im=document.createElement('img');const blob=s.upscaledBlob||s.originalBlob;im.loading='lazy';getLowResThumbURL(blob,220).then(u=>{if(im.isConnected)im.src=u});const nm=document.createElement('input');nm.type='text';nm.value=s.name||'';nm.placeholder='Tên tướng – tên skin';nm.onchange=async()=>{s.name=nm.value;await putSkin(s);await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview()};const meta=document.createElement('div');meta.className='meta';meta.textContent=`${s.id} · ${s.originalWidth}×${s.originalHeight}px`;const badge=document.createElement('span');badge.className='badge '+(s.upscaledBlob?'good':'warn');badge.textContent=s.upscaledBlob?`Đã upscale · ${s.upscaledWidth}×${s.upscaledHeight}`:'Chờ upscale';const actions=document.createElement('div');actions.className='row';const orig=document.createElement('button');orig.className='btn';orig.textContent='Tải ảnh gốc';orig.onclick=()=>download(s.originalBlob,s.id+'.png');const del=document.createElement('button');del.className='btn danger';del.textContent='Xóa';del.onclick=async()=>{if(confirm(`Xóa ${s.id} khỏi thư viện?`)){await delSkin(s.id);selectedIds.delete(s.id);selectedLibraryIds.delete(s.id);await renderLibrary();await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview()}};actions.append(orig,del);d.append(cb,im,nm,meta,badge,actions);grid.append(d)}updateLibrarySelection(filtered);$('storageStats').textContent=`${list.length} skin · ${(list.reduce((n,s)=>n+(s.originalBlob?.size||0)+(s.upscaledBlob?.size||0),0)/1024/1024).toFixed(1)} MB ảnh đang lưu`}
+let ocrLibPromise=null,ocrWorkerPromise=null;
+function loadOcrLibrary(){
+ if(window.Tesseract)return Promise.resolve();
+ if(ocrLibPromise)return ocrLibPromise;
+ ocrLibPromise=new Promise((resolve,reject)=>{
+  const sc=document.createElement('script');
+  sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+  sc.onload=()=>window.Tesseract?resolve():reject(Error('Tesseract không khởi tạo được'));
+  sc.onerror=()=>reject(Error('Không tải được thư viện OCR. Kiểm tra Internet hoặc nhập tên thủ công.'));
+  document.head.appendChild(sc);
+ });
+ return ocrLibPromise;
+}
+async function getOcrWorker(){
+ if(ocrWorkerPromise)return ocrWorkerPromise;
+ ocrWorkerPromise=(async()=>{
+  await loadOcrLibrary();
+  const worker=await window.Tesseract.createWorker('vie+eng',1,{});
+  await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});
+  return worker;
+ })();
+ try{return await ocrWorkerPromise}catch(e){ocrWorkerPromise=null;throw e}
+}
+async function prepareSkinNameOcrCanvas(blob){
+ const im=await loadImage(blob);
+ const sx=Math.floor(im.width*0.03),sw=Math.max(1,Math.floor(im.width*0.94));
+ const sy=Math.floor(im.height*0.60),sh=Math.max(1,Math.floor(im.height*0.36));
+ const scale=Math.max(2,Math.min(4,Math.round(320/sh)));
+ const pad=18;
+ const cv=document.createElement('canvas');
+ cv.width=sw*scale+pad*2;cv.height=sh*scale+pad*2;
+ const ctx=cv.getContext('2d',{willReadFrequently:true});
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ ctx.drawImage(im,sx,sy,sw,sh,pad,pad,sw*scale,sh*scale);
+ const imgData=ctx.getImageData(pad,pad,sw*scale,sh*scale);
+ const d=imgData.data;
+ for(let i=0;i<d.length;i+=4){
+  const r=d[i],g=d[i+1],b=d[i+2];
+  const lum=0.299*r+0.587*g+0.114*b;
+  const sat=Math.max(r,g,b)-Math.min(r,g,b);
+  const score=lum-sat*0.35;
+  const out=Math.max(0,Math.min(255,Math.round(255-(score-135)*2.6)));
+  d[i]=d[i+1]=d[i+2]=out;d[i+3]=255;
+ }
+ ctx.putImageData(imgData,pad,pad);
+ return cv;
+}
+function cleanOcrSkinName(rawText){
+ const statusRe=/^(equipped|đã trang bị|da trang bi|trang bị|trang bi|đang dùng|dang dung|owned|đã sở hữu|da so huu|chưa sở hữu|chua so huu|sở hữu|so huu|trial|dùng thử|dung thu|limited|hữu hạn|huu han|new|mới|moi|equip|dùng|dung)$/i;
+ const lines=String(rawText||'').split(/\r?\n/).map(line=>{
+  return line.replace(/[|~`^_\\/<>{}\[\]]+/g,' ').replace(/\s+/g,' ').replace(/^[\s.,:;!?\-*•·—–]+|[\s.,:;!?\-*•·—–]+$/g,'').trim();
+ }).filter(line=>{
+  if(!line||line.length<2)return false;
+  if(!/[a-zA-ZÀ-ỹ0-9]/.test(line))return false;
+  if(statusRe.test(line))return false;
+  if(/^(equipped|da trang bi|đã trang bị|chưa sở hữu|chua so huu)$/i.test(line.replace(/\s+/g,' ')))return false;
+  return true;
+ });
+ return lines.join(' ').replace(/\s+/g,' ').trim();
+}
+async function detectSkinNameFromCrop(blob){
+ const cv=await prepareSkinNameOcrCanvas(blob);
+ try{
+  const worker=await getOcrWorker();
+  const res=await worker.recognize(cv);
+  return cleanOcrSkinName(res?.data?.text||'');
+ }finally{cv.width=cv.height=1}
+}
+async function cropRecord(s,opts={}){const c=cropVals();if(!c.w||!c.h||c.x+c.w>s.img.naturalWidth||c.y+c.h>s.img.naturalHeight)throw Error('Vùng crop vượt ngoài ảnh nguồn hoặc kích thước không hợp lệ: '+s.file.name);const cv=document.createElement('canvas');cv.width=c.w;cv.height=c.h;const ctx=cv.getContext('2d',{alpha:true});ctx.imageSmoothingEnabled=false;ctx.drawImage(s.img,c.x,c.y,c.w,c.h,0,0,c.w,c.h);const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));cv.width=cv.height=1;const fp=await fingerprintBlob(blob),dup=await findDuplicateSkin(blob);if(dup)return {duplicate:dup.id};let name=String(s.name||'').trim(),ocrDetected=false,ocrError=null,ocrInitError=false;if(opts.autoOcr&&!name){try{if(opts.onOcrStart)opts.onOcrStart();const detected=await detectSkinNameFromCrop(blob);if(detected){name='- '+detected;s.name=name;ocrDetected=true}}catch(e){ocrError=e.message;ocrInitError=!ocrWorkerPromise}}if(!name&&opts.fallbackFilename)name=s.file.name.replace(/\.[^.]+$/,'');const all=await allSkins(),id=nextId(all),rec={id,name,originalBlob:blob,upscaledBlob:null,originalWidth:c.w,originalHeight:c.h,upscaledWidth:0,upscaledHeight:0,fingerprint:fp,upscaleExportedAt:null,createdAt:Date.now(),order:all.length};await putSkin(rec);return {id,name,ocrDetected,ocrError,ocrInitError}}
+$('saveCrop').onclick=async()=>{if(cropBusy||!shots[shotIndex])return;cropBusy=true;$('saveCrop').disabled=true;const cur=shots[shotIndex];cur.name=$('cropName').value.trim();try{const result=await cropRecord(cur,{autoOcr:true,onOcrStart:()=>{$('cropMessage').textContent='Đang tự nhận diện tên skin… (lần đầu cần tải bộ OCR ~10-15 MB)'}});if(result.duplicate){$('cropMessage').textContent='Ảnh này đã có trong thư viện ('+result.duplicate+'), không thêm bản trùng.'}else{if(result.ocrDetected)$('cropName').value=result.name;$('cropMessage').textContent='Đã lưu '+result.id+' vào thư viện'+(result.ocrDetected?' · Tự nhận diện: "'+result.name+'"':(result.ocrError?' · Không chạy được OCR: '+result.ocrError:(result.name?' · Tên: "'+result.name+'"':' · Không nhận diện được tên skin, bạn có thể nhập tay ở Tab 2.')))+'.'}await renderLibrary();await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview()}catch(e){$('cropMessage').textContent=e.message}finally{cropBusy=false;$('saveCrop').disabled=false}};
+$('saveAllCrop').onclick=async()=>{if(cropBusy||!shots.length)return;cropBusy=true;$('saveAllCrop').disabled=true;let done=0,dups=0,ocrOk=0,ocrFailed=false,ocrDisabled=false,errors=[];for(let i=0;i<shots.length;i++){const s=shots[i];try{const result=await cropRecord(s,{autoOcr:!ocrDisabled,fallbackFilename:true,onOcrStart:()=>{$('cropMessage').textContent=`Đang nhận diện tên skin (${i+1}/${shots.length}): ${s.file.name}… (lần đầu có thể mất vài giây tải OCR)`}});if(result.duplicate)dups++;else{done++;if(result.ocrDetected)ocrOk++;if(result.ocrError)ocrFailed=true;if(result.ocrInitError)ocrDisabled=true}}catch(e){errors.push(e.message)}}drawCropPreview();$('cropMessage').textContent=`Đã thêm ${done} ảnh mới (tự nhận diện tên: ${ocrOk}/${done}); bỏ qua ${dups} ảnh trùng.`+(ocrFailed?' Một số ảnh không tải được OCR nên giữ tên file gốc.':'')+(errors.length?' Lỗi: '+errors.join('; '):'');await renderLibrary();await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview();cropBusy=false;$('saveAllCrop').disabled=false};
+function imgThumb(blob){return blobURL(blob)}async function renderLibrary(){const list=await allSkins(),query=$('searchLib').value.toLowerCase(),filter=$('filterLib').value;const filtered=list.filter(s=>(s.id+' '+(s.name||'')).toLowerCase().includes(query)&&(filter==='all'||(filter==='done'?!!s.upscaledBlob:!s.upscaledBlob))).sort((a,b)=>(a.order??0)-(b.order??0));$('libStats').textContent=`Tổng ${list.length} skin · Đã upscale ${list.filter(s=>s.upscaledBlob).length} · Chờ upscale ${list.filter(s=>!s.upscaledBlob).length}`;const grid=$('libraryGrid');grid.innerHTML='';for(const s of filtered){const d=document.createElement('div');d.className='item selectable';const cb=document.createElement('input');cb.type='checkbox';cb.className='pickbox';cb.checked=selectedLibraryIds.has(s.id);cb.title='Chọn skin để xóa';cb.onchange=()=>{cb.checked?selectedLibraryIds.add(s.id):selectedLibraryIds.delete(s.id);updateLibrarySelection(filtered)};const im=document.createElement('img');const blob=s.upscaledBlob||s.originalBlob;im.loading='lazy';getLowResThumbURL(blob,220).then(u=>{if(im.isConnected)im.src=u});const nm=document.createElement('input');nm.type='text';nm.value=s.name||'';nm.placeholder='Tên tướng – tên skin';nm.onchange=async()=>{s.name=nm.value;await putSkin(s);await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview()};const meta=document.createElement('div');meta.className='meta';meta.textContent=`${s.id} · ${s.originalWidth}×${s.originalHeight}px`;const badge=document.createElement('span');badge.className='badge '+(s.upscaledBlob?'good':'warn');badge.textContent=s.upscaledBlob?`Đã upscale · ${s.upscaledWidth}×${s.upscaledHeight}`:'Chờ upscale';const actions=document.createElement('div');actions.className='row';const del=document.createElement('button');del.className='btn danger';del.textContent='Xóa';del.onclick=async()=>{if(confirm(`Xóa ${s.id} khỏi thư viện?`)){await delSkin(s.id);selectedIds.delete(s.id);selectedLibraryIds.delete(s.id);await renderLibrary();await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview()}};actions.append(del);d.append(cb,im,nm,meta,badge,actions);grid.append(d)}updateLibrarySelection(filtered);$('storageStats').textContent=`${list.length} skin · ${(list.reduce((n,s)=>n+(s.originalBlob?.size||0)+(s.upscaledBlob?.size||0),0)/1024/1024).toFixed(1)} MB ảnh đang lưu`}
 function updateLibrarySelection(visible){$('librarySelectedCount').textContent='Đã chọn '+selectedLibraryIds.size+' skin';$('selectAllLibrary').checked=!!visible.length&&visible.every(s=>selectedLibraryIds.has(s.id))}
 $('selectAllLibrary').onchange=async e=>{const list=await allSkins(),query=$('searchLib').value.toLowerCase(),filter=$('filterLib').value,visible=list.filter(s=>(s.id+' '+(s.name||'')).toLowerCase().includes(query)&&(filter==='all'||(filter==='done'?!!s.upscaledBlob:!s.upscaledBlob)));if(e.target.checked)visible.forEach(s=>selectedLibraryIds.add(s.id));else visible.forEach(s=>selectedLibraryIds.delete(s.id));await renderLibrary()};
 $('markSelectedPending').onclick=async()=>{const ids=[...selectedLibraryIds];if(!ids.length){$('importMessage').textContent='Hãy tích chọn những ảnh crop mới cần xuất để upscale.';return}let count=0;for(const id of ids){const item=await getSkin(id);if(item&&!item.upscaledBlob){item.upscaleExportedAt=null;await putSkin(item);count++}}$('importMessage').textContent=`Đã đưa ${count} ảnh chưa upscale vào danh sách chờ xuất ZIP. Vào bước 1 và bấm “Xuất crop ZIP để upscale”.`;await renderLibrary()};
@@ -712,11 +2229,274 @@ async function renderButtonChoices() {
   await pruneStaleButtonSelections();
   renderKv2UI();
 }
-async function renderComposeGrid(){resources=await req(tx('resources').getAll());const list=(await allSkins()).sort((a,b)=>(a.order??0)-(b.order??0)),grid=$('composeGrid');grid.innerHTML='';const ready=list.filter(s=>s.upscaledBlob);for(const s of ready){const d=document.createElement('div');d.className='item';d.draggable=!swapMode;d.dataset.id=s.id;d.style.cursor=swapMode?'crosshair':'grab';d.style.outline=selectedIds.has(s.id)?'2px solid var(--accent)':'';const im=document.createElement('img');im.loading='lazy';getLowResThumbURL(s.upscaledBlob,220).then(u=>{if(im.isConnected)im.src=u});const label=document.createElement('div');label.className='meta';label.textContent=s.id+' · '+(s.name||'Chưa đặt tên');const cb=document.createElement('input');cb.type='checkbox';cb.checked=selectedIds.has(s.id);cb.onchange=()=>{cb.checked?selectedIds.add(s.id):selectedIds.delete(s.id);updateComposeStats();scheduleCompositePreview()};d.append(im,label,cb);d.onclick=async e=>{if(e.target===cb)return;if(swapMode){if(!swapFirst){swapFirst=s.id;d.style.outline='3px solid #ffd18a';$('composeStats').textContent='Đã chọn '+s.id+'. Bây giờ bấm skin thứ hai để hoán đổi.';return}if(swapFirst===s.id){swapFirst=null;renderComposeGrid();return}const a=await getSkin(swapFirst),b=await getSkin(s.id),tmp=a.order;a.order=b.order;b.order=tmp;await putSkin(a);await putSkin(b);swapFirst=null;await renderComposeGrid();await renderButtonChoices();updateComposeStats();scheduleCompositePreview()}};d.ondragstart=e=>{if(swapMode){e.preventDefault();return}e.dataTransfer.setData('text/plain',s.id)};d.ondragover=e=>{if(!swapMode)e.preventDefault()};d.ondrop=async e=>{if(swapMode)return;e.preventDefault();const from=e.dataTransfer.getData('text/plain'),to=s.id;if(from===to)return;const arr=ready.map(x=>x.id),a=arr.indexOf(from),b=arr.indexOf(to);arr.splice(b,0,arr.splice(a,1)[0]);for(let i=0;i<arr.length;i++){const r=await getSkin(arr[i]);r.order=i;await putSkin(r)}await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview()};grid.append(d)}updateComposeStats();await renderButtonChoices()}
-function updateComposeStats(){const n=selectedIds.size;$('composeStats').textContent=`Đã chọn ${n} skin · Skin chưa upscale không được đưa vào thành phẩm.`;updateLayoutStyleHint()}
+let composeFilter='all',composeSearch='',composeDensity=(()=>{try{return localStorage.getItem('aov_compose_density')||'auto'}catch(e){return 'auto'}})(),composeModalOpen=false,lastReadyCount=0,lastVisibleCount=0;
+const COMPOSE_DENSITY_LABELS={large:'Lớn',medium:'Vừa',small:'Nhỏ',tiny:'Siêu gọn'};
+function resolveComposeDensity(readyCount){
+ if(composeDensity!=='auto')return composeDensity;
+ if(readyCount<=15)return 'large';
+ if(readyCount<=45)return 'medium';
+ if(readyCount<=120)return 'small';
+ return 'tiny';
+}
+function syncComposeToolbarUI(readyCount){
+ const grid=$('composeGrid');
+ const resolved=resolveComposeDensity(readyCount);
+ if(grid){
+  grid.classList.remove('density-large','density-medium','density-small','density-tiny');
+  grid.classList.add('density-'+resolved);
+ }
+ document.querySelectorAll('#composeFilterGroup [data-filter]').forEach(btn=>{
+  btn.classList.toggle('active',btn.dataset.filter===composeFilter);
+ });
+ document.querySelectorAll('#composeDensityGroup [data-density]').forEach(btn=>{
+  btn.classList.toggle('active',btn.dataset.density===composeDensity);
+ });
+ const hint=$('composeDensityHint');
+ if(hint){
+  hint.textContent=composeDensity==='auto'
+   ?`Tự động → ${COMPOSE_DENSITY_LABELS[resolved]} (${readyCount} skin)`
+   :`Cố định: ${COMPOSE_DENSITY_LABELS[resolved]}`;
+ }
+}
+function syncSwapButtonsUI(){
+ const label=swapMode?'⇄ Hoán đổi vị trí: Bật':'⇄ Hoán đổi vị trí: Tắt';
+ if($('swapStatus'))$('swapStatus').textContent=swapMode?'Đang bật':'Đang tắt';
+ [$('toggleSwap'),$('modalToggleSwap')].forEach(btn=>{
+  if(!btn)return;
+  btn.textContent=label;
+  btn.classList.toggle('swapActive',swapMode);
+ });
+}
+function refreshComposeOrderBadges(){
+ const grid=$('composeGrid');
+ if(!grid)return;
+ const cards=[...grid.querySelectorAll('.composeCard')];
+ let seq=0;
+ for(const card of cards){
+  const id=card.dataset.id;
+  const isSel=selectedIds.has(id);
+  card.classList.toggle('selected',isSel);
+  const cb=card.querySelector('.composeCardCheck');
+  if(cb)cb.checked=isSel;
+  let badge=card.querySelector('.composeCardOrder');
+  if(isSel){
+   if(!badge){badge=document.createElement('span');badge.className='composeCardOrder';card.append(badge)}
+  }else if(badge){
+   badge.remove();
+  }
+ }
+ // Recompute accurate poster order across all ready skins (even when filtered)
+ if(window.__composeReadyIds){
+  const orderMap=new Map();
+  let n=0;
+  for(const id of window.__composeReadyIds){if(selectedIds.has(id))orderMap.set(id,++n)}
+  for(const card of cards){
+   const badge=card.querySelector('.composeCardOrder');
+   if(badge){const pos=orderMap.get(card.dataset.id);if(pos)badge.textContent='#'+pos}
+  }
+ }
+}
+async function persistSkinOrder(orderedIds,readyById){
+ const store=db.transaction(STORE,'readwrite');
+ const os=store.objectStore(STORE);
+ for(let i=0;i<orderedIds.length;i++){
+  const rec=readyById.get(orderedIds[i]);
+  if(rec&&rec.order!==i){rec.order=i;os.put(rec)}
+ }
+ await new Promise((resolve,reject)=>{store.oncomplete=resolve;store.onerror=()=>reject(store.error)});
+}
+function openComposeModal(){
+ if(composeModalOpen)return;
+ const backdrop=$('composeModalBackdrop'),body=$('composeModalBody'),wrap=$('composeGridWrap');
+ if(!backdrop||!body||!wrap)return;
+ body.append(wrap);
+ backdrop.classList.remove('hidden');
+ document.body.style.overflow='hidden';
+ composeModalOpen=true;
+ syncSwapButtonsUI();
+}
+function closeComposeModal(){
+ if(!composeModalOpen)return;
+ const backdrop=$('composeModalBackdrop'),anchor=$('composeGridAnchor'),wrap=$('composeGridWrap');
+ if(!backdrop||!anchor||!wrap)return;
+ anchor.after(wrap);
+ backdrop.classList.add('hidden');
+ document.body.style.overflow='';
+ composeModalOpen=false;
+ syncSwapButtonsUI();
+}
+async function renderComposeGrid(skipButtons=false){
+ if(!skipButtons)resources=await req(tx('resources').getAll());
+ const list=(await allSkins()).sort((a,b)=>(a.order??0)-(b.order??0));
+ const grid=$('composeGrid');
+ if(!grid)return;
+ const prevScroll=grid.scrollTop;
+ const ready=list.filter(s=>s.upscaledBlob);
+ const readyById=new Map(ready.map(s=>[s.id,s]));
+ window.__composeReadyIds=ready.map(s=>s.id);
+ lastReadyCount=ready.length;
+ syncComposeToolbarUI(ready.length);
+ syncSwapButtonsUI();
+
+ const qNorm=normSkinText(composeSearch);
+ const orderMap=new Map();
+ let selOrder=0;
+ for(const s of ready){if(selectedIds.has(s.id))orderMap.set(s.id,++selOrder)}
+
+ const filtered=ready.filter(s=>{
+  const isSel=selectedIds.has(s.id);
+  if(composeFilter==='selected'&&!isSel)return false;
+  if(composeFilter==='unselected'&&isSel)return false;
+  if(qNorm){
+   const hay=normSkinText(s.id+' '+(s.name||''));
+   if(!hay.includes(qNorm))return false;
+  }
+  return true;
+ });
+ lastVisibleCount=filtered.length;
+
+ grid.innerHTML='';
+ if(!filtered.length){
+  const empty=document.createElement('div');
+  empty.className='composeEmptyMsg';
+  empty.textContent=ready.length===0
+   ?'Chưa có skin đã upscale. Hãy nhập ảnh upscale ở Tab 2.'
+   :'Không có skin nào khớp bộ lọc / từ khóa hiện tại.';
+  grid.append(empty);
+  updateComposeStats(0,ready.length);
+  if(!skipButtons)await renderButtonChoices();
+  return;
+ }
+
+ const frag=document.createDocumentFragment();
+ for(const s of filtered){
+  const isSel=selectedIds.has(s.id);
+  const fullName=s.id+' · '+(s.name||'Chưa đặt tên');
+  const d=document.createElement('div');
+  d.className='composeCard'+(isSel?' selected':'')+(swapMode&&swapFirst===s.id?' swapPick':'');
+  d.draggable=!swapMode;
+  d.dataset.id=s.id;
+  d.title=fullName;
+  d.style.cursor=swapMode?'crosshair':'grab';
+
+  const cb=document.createElement('input');
+  cb.type='checkbox';
+  cb.className='composeCardCheck';
+  cb.checked=isSel;
+  cb.title='Chọn đưa vào ảnh thành phẩm';
+  cb.onchange=()=>{
+   cb.checked?selectedIds.add(s.id):selectedIds.delete(s.id);
+   if(composeFilter!=='all'){
+    renderComposeGrid(true);
+   }else{
+    refreshComposeOrderBadges();
+    updateComposeStats(lastVisibleCount,lastReadyCount);
+   }
+   scheduleCompositePreview();
+  };
+
+  const im=document.createElement('img');
+  im.className='composeCardThumb';
+  im.loading='lazy';
+  im.alt=fullName;
+  getLowResThumbURL(s.upscaledBlob,220).then(u=>{if(im.isConnected)im.src=u});
+
+  const label=document.createElement('div');
+  label.className='composeCardLabel';
+  label.textContent=(s.name&&s.name.trim())?s.name.trim():s.id;
+
+  d.append(cb,im);
+  if(isSel){
+   const badge=document.createElement('span');
+   badge.className='composeCardOrder';
+   badge.textContent='#'+(orderMap.get(s.id)||'');
+   d.append(badge);
+  }
+  d.append(label);
+
+  d.onclick=async e=>{
+   if(e.target===cb)return;
+   if(swapMode){
+    if(!swapFirst){
+     swapFirst=s.id;
+     grid.querySelectorAll('.swapPick').forEach(el=>el.classList.remove('swapPick'));
+     d.classList.add('swapPick');
+     $('composeStats').textContent=`Đã chọn ${s.id}${s.name?' ('+s.name+')':''}. Bây giờ bấm skin thứ hai để hoán đổi.`;
+     return;
+    }
+    if(swapFirst===s.id){
+     swapFirst=null;
+     d.classList.remove('swapPick');
+     updateComposeStats(lastVisibleCount,lastReadyCount);
+     return;
+    }
+    const a=await getSkin(swapFirst),b=await getSkin(s.id);
+    if(a&&b){
+     const tmp=a.order;a.order=b.order;b.order=tmp;
+     await putSkin(a);await putSkin(b);
+    }
+    swapFirst=null;
+    await renderComposeGrid(true);
+    scheduleCompositePreview();
+   }
+  };
+  d.ondragstart=e=>{if(swapMode){e.preventDefault();return}e.dataTransfer.setData('text/plain',s.id)};
+  d.ondragover=e=>{if(!swapMode){e.preventDefault();d.classList.add('dragOver')}};
+  d.ondragleave=()=>d.classList.remove('dragOver');
+  d.ondrop=async e=>{
+   d.classList.remove('dragOver');
+   if(swapMode)return;
+   e.preventDefault();
+   const from=e.dataTransfer.getData('text/plain'),to=s.id;
+   if(!from||from===to)return;
+   const arr=ready.map(x=>x.id),a=arr.indexOf(from),b=arr.indexOf(to);
+   if(a<0||b<0)return;
+   arr.splice(b,0,arr.splice(a,1)[0]);
+   await persistSkinOrder(arr,readyById);
+   await renderComposeGrid(true);
+   scheduleCompositePreview();
+  };
+  frag.append(d);
+ }
+ grid.append(frag);
+ grid.scrollTop=prevScroll;
+ updateComposeStats(filtered.length,ready.length);
+ if(!skipButtons)await renderButtonChoices();
+}
+function updateComposeStats(visibleCount=lastVisibleCount,totalReady=lastReadyCount){
+ const n=selectedIds.size;
+ const filterNote=(composeFilter!=='all'||composeSearch.trim())?` · Đang hiện ${visibleCount}/${totalReady} skin đã upscale`:(totalReady?` · Tổng ${totalReady} skin đã upscale`:'');
+ $('composeStats').textContent=`Đã chọn ${n} skin${filterNote} · Skin chưa upscale không được đưa vào thành phẩm.`;
+ updateLayoutStyleHint();
+}
+$('composeSearchInput')?.addEventListener('input',e=>{composeSearch=e.target.value||'';renderComposeGrid(true)});
+$('composeFilterGroup')?.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-filter]');
+ if(!btn)return;
+ composeFilter=btn.dataset.filter;
+ renderComposeGrid(true);
+});
+$('composeDensityGroup')?.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-density]');
+ if(!btn)return;
+ composeDensity=btn.dataset.density;
+ try{localStorage.setItem('aov_compose_density',composeDensity)}catch(err){}
+ syncComposeToolbarUI(lastReadyCount);
+});
+$('openComposeModalBtn')?.addEventListener('click',openComposeModal);
+$('closeComposeModalBtn')?.addEventListener('click',closeComposeModal);
+$('composeModalBackdrop')?.addEventListener('click',e=>{if(e.target===$('composeModalBackdrop'))closeComposeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&composeModalOpen)closeComposeModal()});
 $('perRow').oninput=()=>{saveProjectMeta();scheduleCompositePreview()};$('autoColumns').onchange=()=>{$('perRow').disabled=$('autoColumns').checked;saveProjectMeta();scheduleCompositePreview()};
-$('toggleSwap').onclick=()=>{swapMode=!swapMode;swapFirst=null;$('swapStatus').textContent=swapMode?'Đang bật':'Đang tắt';$('toggleSwap').textContent=swapMode?'⇄ Hoán đổi vị trí: Bật':'⇄ Hoán đổi vị trí: Tắt';$('toggleSwap').classList.toggle('swapActive',swapMode);renderComposeGrid()};
-$('selectAllSkins').onclick=async()=>{(await allSkins()).filter(s=>s.upscaledBlob).forEach(s=>selectedIds.add(s.id));renderComposeGrid();scheduleCompositePreview()};$('clearSelection').onclick=()=>{selectedIds.clear();renderComposeGrid();scheduleCompositePreview()};
+function toggleSwapMode(){swapMode=!swapMode;swapFirst=null;syncSwapButtonsUI();renderComposeGrid(true)}
+$('toggleSwap').onclick=toggleSwapMode;
+$('modalToggleSwap')?.addEventListener('click',toggleSwapMode);
+async function selectAllReadySkins(){(await allSkins()).filter(s=>s.upscaledBlob).forEach(s=>selectedIds.add(s.id));await renderComposeGrid(true);scheduleCompositePreview()}
+function clearAllSelectedSkins(){selectedIds.clear();renderComposeGrid(true);scheduleCompositePreview()}
+$('selectAllSkins').onclick=selectAllReadySkins;
+$('modalSelectAll')?.addEventListener('click',selectAllReadySkins);
+$('clearSelection').onclick=clearAllSelectedSkins;
+$('modalClearSelection')?.addEventListener('click',clearAllSelectedSkins);
 function normSkinText(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 function editDistance(a,b){const dp=Array.from({length:b.length+1},(_,i)=>[i]);for(let j=0;j<=a.length;j++)dp[0][j]=j;for(let i=1;i<=b.length;i++)for(let j=1;j<=a.length;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(b[i-1]===a[j-1]?0:1));return dp[b.length][a.length]}
 function skinNameScore(query,skin){const q=normSkinText(query),n=normSkinText((skin.name||'')+' '+skin.id);if(!q||!n)return 0;if(n.includes(q)||q.includes(n))return .99;const qt=q.split(' '),nt=n.split(' ');let hits=0;for(const t of qt){let best=0;for(const w of nt){if(w===t)best=1;else if(w.startsWith(t)||t.startsWith(w))best=Math.max(best,.82);else{const d=editDistance(t,w),sim=1-d/Math.max(t.length,w.length);if(Math.min(t.length,w.length)>=3)best=Math.max(best,sim)}}hits+=best}const token=hits/qt.length,contain=qt.filter(t=>n.includes(t)).length/qt.length;return Math.max(token*.82+contain*.18,contain*.82)}
