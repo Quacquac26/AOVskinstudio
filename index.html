@@ -1385,7 +1385,6 @@ input[type=checkbox] {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
             Nhập screenshot và cắt skin
           </h2>
-          <div class="hint">Mỗi screenshot tương ứng một skin. Preset mặc định (3840 × 1644 px): X=290, Y=531, rộng=382, cao=592 px. Có thể chỉnh bằng ô số hoặc con lăn.</div>
         </div>
         <label class="btn primary">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -1410,7 +1409,6 @@ input[type=checkbox] {
             <button class="btn" id="cropReset">Khôi phục preset cơ bản</button>
             <button class="btn" id="cropApply">Cập nhật xem trước</button>
           </div>
-          <p class="hint" style="margin:10px 0">Con lăn trên từng ô: 1 px; Shift + lăn: 5 px; Ctrl + lăn: 10 px. Khung cắt lấy phần bên trong viền vàng, không lấy viền. Nếu ảnh nguồn không đúng 3840 × 1644, kiểm tra lại trước khi cắt.</p>
           <div class="cropResultBox" id="cropResultBox">
             <div class="cropResultHead">
               <strong>Ảnh sau khi cắt (xem trước)</strong>
@@ -1490,7 +1488,6 @@ input[type=checkbox] {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
                 Khu vực 1 – Ảnh ingame
               </h2>
-              <div class="hint">Ảnh chụp tổng thể tài khoản trong game. Luôn giữ nguyên tỷ lệ gốc theo chiều ngang của khung ghép; có thể tắt hiển thị để chỉ xuất Khu vực 2 &amp; 3.</div>
             </div>
             <div class="row">
               <label class="btn btnCompact">＋ Chọn ảnh ingame<input id="ingameImage" type="file" accept="image/*" hidden></label>
@@ -1518,9 +1515,6 @@ input[type=checkbox] {
               </label>
             </div>
           </div>
-          <p class="hint" style="margin:4px 0 10px;">
-            Chọn các mục muốn hiển thị trên poster (tối đa 5 mục). Có thể tìm nhanh bên dưới hoặc thêm ảnh trực tiếp; để trống tất cả thì khu vực này tự bỏ qua.
-          </p>
           <div class="kv2-selected-bar" id="kv2SelectedBar">
             <span class="kv2-empty-badge">Chưa chọn mục nào</span>
           </div>
@@ -1554,7 +1548,6 @@ input[type=checkbox] {
               </div>
             </div>
           </div>
-          <div class="hint" style="margin-top:8px">Ảnh rank là ảnh tổng hợp người dùng tự chụp/cắt (rank hiện tại, lịch sử, cúp vô địch, số trận, tỷ lệ thắng, uy tín). Avatar, ảnh rank và ảnh ingame được lưu riêng.</div>
           <div id="rankPreview" class="preview" style="margin-top:10px;min-height:76px"><span class="hint">Chưa chọn ảnh rank</span></div>
         </div>
 
@@ -1564,7 +1557,6 @@ input[type=checkbox] {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
               Vật phẩm tài khoản
             </h2>
-            <span class="hint">Tự thay đổi theo ảnh vật phẩm đã nhập vào thư viện tài nguyên.</span>
           </div>
           <div class="itemFields" id="itemCountFields"><span class="hint">Đang tải danh sách vật phẩm…</span></div>
         </div>
@@ -1576,7 +1568,6 @@ input[type=checkbox] {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                 Skin đã upscale – chọn ảnh đưa vào thành phẩm
               </h2>
-              <div class="hint">Không giới hạn cứng số skin mỗi hàng; người dùng tự chỉnh. Có thể kéo thả để đổi thứ tự.</div>
             </div>
             <div class="row">
               <button class="btn btnCompact" id="selectAllSkins">Chọn tất cả ảnh đã upscale</button>
@@ -1589,7 +1580,7 @@ input[type=checkbox] {
           </div>
           <div class="row">
             <button class="btn primary btnCompact" id="matchSkinNames">Tìm và chọn skin</button>
-            <span class="hint" id="skinMatchMessage">Không cần đúng dấu hoặc đúng 100% tên; có thể ghi mỗi skin một dòng.</span>
+            <span class="hint" id="skinMatchMessage"></span>
           </div>
           <div class="fields two" style="margin:12px 0 10px">
             <div class="field">
@@ -1670,7 +1661,6 @@ input[type=checkbox] {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                 Xem trước kết quả
               </h2>
-              <div class="hint">Bản xem trước dùng độ phân giải nhẹ để mượt máy; Xuất PNG giữ đúng độ nét bạn chọn.</div>
             </div>
             <span class="badge warn" id="liveStatus">Chưa tạo xem trước</span>
           </div>
@@ -1730,7 +1720,7 @@ input[type=checkbox] {
           <option value="other">Khác / chưa phân loại</option>
         </select>
       </div>
-      <div id="resourceMessage" class="hint" style="margin-top:9px">Có thể nhập ZIP chỉ chứa các ảnh nằm ngay trong thư mục gốc; website sẽ đọc cả thư mục con, tự nhận diện theo tên và cho phép sửa nhóm thủ công. Nếu không nhận diện tên, ảnh vẫn được nhập vào nhóm Khác.</div>
+      <div id="resourceMessage" class="hint" style="margin-top:9px"></div>
       <div id="resourceStats" class="stats"></div>
       <div class="bar"></div>
       <div class="between" style="margin:8px 0">
@@ -2085,7 +2075,7 @@ function skinIdFromFilename(filename){
 $('upscaledFiles').onchange=async e=>{const files=[...e.target.files],list=await allSkins();let matched=0,unmatched=[],duplicates=[],replaced=[];for(const f of files){const id=skinIdFromFilename(f.name);if(!id){unmatched.push(f.name+' (không tìm thấy mã skin + số)');continue}const s=list.find(x=>x.id===id);if(!s){unmatched.push(f.name+' (không có '+id+' trong thư viện)');continue}try{const im=await readImageFile(f);if(s.upscaledBlob){duplicates.push(id);URL.revokeObjectURL(im.url);continue}s.upscaledBlob=f;s.upscaleExportedAt=s.upscaleExportedAt||Date.now();s.upscaledWidth=im.img.naturalWidth;s.upscaledHeight=im.img.naturalHeight;URL.revokeObjectURL(im.url);await putSkin(s);matched++}catch(err){unmatched.push(f.name+' (không đọc được ảnh)')}}$('importMessage').textContent=`Đã nhập ${matched}/${files.length} ảnh upscale.`+(duplicates.length?' Đã có ảnh upscale nên bỏ qua: '+duplicates.join(', ')+'.':'')+(unmatched.length?' Không nhập được: '+unmatched.join('; '):'')+' Hậu tố tên file Upscayl được bỏ qua; chỉ dùng mã skin và số.';e.target.value='';await renderLibrary();await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview()};
 const PROJECT_FIELDS=['playerName','heroCount','skinCount','vipLevel','exportMode','tileWidth','perRow','autoColumns','showIngame','simulatedSkinCount','skinLayoutStyle'];let savedItemCounts={};
 function syncStyleCards(){updateLayoutStyleHint()}
-function updateLayoutStyleHint(){const el=$('layoutStyleHint');if(!el)return;const realCount=selectedIds.size;const simCount=Math.max(0,Math.floor(+($('simulatedSkinCount')?.value)||0));const st=$('skinLayoutStyle')?.value||'styleB';if(simCount>0&&simCount>realCount){el.innerHTML=`Đang giả định <b>${simCount}</b> skin (hiện có <b>${realCount}</b> skin thật). `+(st==='styleA'?'Đang bật <b>Kiểu A</b>: các ô chưa có skin thật sẽ hiện khung mẫu đánh số để dễ căn bố cục.':'Gợi ý: Bạn đang thiếu skin so với mức giả định — có thể chuyển sang <b>Kiểu A (Khung ô mẫu)</b> để thấy rõ vị trí các ô trống.');}else if(realCount>0){el.innerHTML=`Đang dùng <b>${realCount}</b> skin thật. `+(st==='styleB'?'Đang bật <b>Kiểu B</b>: các skin trong hàng xếp liền khít 0px, có khung viền trắng từng hàng ngang.':'Gợi ý: Bạn đã chọn skin thật — chuyển sang <b>Kiểu B</b> nếu muốn xếp skin sát nhau không khoảng cách ngang.');}else{el.innerHTML='Nhập số skin giả định hoặc chọn skin đã upscale bên dưới để xem trước bố cục.';}}
+function updateLayoutStyleHint(){const el=$('layoutStyleHint');if(!el)return;const realCount=selectedIds.size;const simCount=Math.max(0,Math.floor(+($('simulatedSkinCount')?.value)||0));const st=$('skinLayoutStyle')?.value||'styleB';if(simCount>0&&simCount>realCount){el.innerHTML='';}else if(realCount>0){el.innerHTML=`Đang dùng <b>${realCount}</b> skin thật. `+(st==='styleB'?'Đang bật <b>Kiểu B</b>: các skin trong hàng xếp liền khít 0px, có khung viền trắng từng hàng ngang.':'Gợi ý: Bạn đã chọn skin thật — chuyển sang <b>Kiểu B</b> nếu muốn xếp skin sát nhau không khoảng cách ngang.');}else{el.innerHTML='Nhập số skin giả định hoặc chọn skin đã upscale bên dưới để xem trước bố cục.';}}
 let saveMetaTimer=null;
 function syncTilePresetSelect(){
  const sel=$('tilePresetSelect'),inp=$('tileWidth');
