@@ -1791,30 +1791,38 @@ input[type=checkbox] {
 const $=id=>document.getElementById(id);const DB='AOVSkinStudioDB',STORE='skins',META='meta';let db,shots=[],shotIndex=0,selectedLibraryIds=new Set(),profileBlob=null,avatarBlob=null,rankBlob=null,ingameBlob=null,featured=[],selectedIds=new Set(),lastCanvases=[],resources=[],buttonSelections={},swapMode=false,swapFirst=null;const DEFAULT={x:290,y:531,w:382,h:592};let crop={...DEFAULT};
 function openDB(){return new Promise((res,rej)=>{const q=indexedDB.open(DB,2);q.onupgradeneeded=()=>{const d=q.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});if(!d.objectStoreNames.contains(META))d.createObjectStore(META,{keyPath:'key'});if(!d.objectStoreNames.contains('resources'))d.createObjectStore('resources',{keyPath:'id'})};q.onsuccess=()=>{db=q.result;res(db)};q.onerror=()=>rej(q.error)})}function tx(store,mode='readonly'){return db.transaction(store,mode).objectStore(store)}function req(p){return new Promise((res,rej)=>{p.onsuccess=()=>res(p.result);p.onerror=()=>rej(p.error)})}async function allSkins(){return await req(tx(STORE).getAll())}async function getSkin(id){return await req(tx(STORE).get(id))}async function putSkin(s){return req(tx(STORE,'readwrite').put(s))}async function delSkin(id){return req(tx(STORE,'readwrite').delete(id))}async function getMeta(k){return await req(tx(META).get(k))}async function putMeta(k,v){return req(tx(META,'readwrite').put({key:k,value:v}))}function nextId(list){let n=1;const used=new Set(list.map(s=>s.id));while(used.has('skin_'+String(n).padStart(4,'0')))n++;return 'skin_'+String(n).padStart(4,'0')}
 function blobURL(blob){return URL.createObjectURL(blob)}
-const thumbCache=new WeakMap();
-async function getLowResThumbURL(blob,maxDim=96){
- if(!blob)return '';
- let bySize=thumbCache.get(blob);
- if(!bySize){bySize=new Map();thumbCache.set(blob,bySize)}
- if(bySize.has(maxDim))return bySize.get(maxDim);
- try{
-  const im=await loadImage(blob);
-  const scale=Math.min(1,maxDim/Math.max(im.width||1,im.height||1));
-  const w=Math.max(1,Math.round((im.width||1)*scale));
-  const h=Math.max(1,Math.round((im.height||1)*scale));
-  const cv=document.createElement('canvas');cv.width=w;cv.height=h;
-  const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';
-  ctx.drawImage(im,0,0,w,h);
-  const thumbBlob=await new Promise(ok=>cv.toBlob(ok,'image/webp',0.78));
-  const url=thumbBlob?URL.createObjectURL(thumbBlob):blobURL(blob);
-  bySize.set(maxDim,url);
-  return url;
- }catch(e){
-  const u=blobURL(blob);
-  bySize.set(maxDim,u);
-  return u;
- }
+/* Ảnh thu nhỏ CHỈ để hiển thị (xuất PNG vẫn dùng ảnh gốc). Lưu ở kho riêng 'aov_thumbs' nên chỉ phải tạo một lần */
+const thumbMemo=new Map(),thumbQueue=[];let thumbRunning=0,thumbDbPromise=null;
+function openThumbDb(){
+ return thumbDbPromise||(thumbDbPromise=new Promise(ok=>{try{const r=indexedDB.open('aov_thumbs',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}}));
 }
+async function thumbStore(mode,run){
+ try{const d=await openThumbDb();if(!d)return null;return await new Promise(ok=>{const q=run(d.transaction('t',mode).objectStore('t'));q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}
+}
+function getLowResThumbURL(blob,maxDim=96,id){
+ if(!blob)return Promise.resolve('');
+ const key=(id||'')+'|'+blob.size+'|'+blob.type+'|'+maxDim;
+ if(!thumbMemo.has(key))thumbMemo.set(key,new Promise(ok=>{thumbQueue[maxDim===220?'push':'unshift'](()=>makeThumbURL(blob,maxDim,id?key:null).then(ok));runThumbQueue()}));
+ return thumbMemo.get(key);
+}
+function runThumbQueue(){
+ while(thumbRunning<3&&thumbQueue.length){thumbRunning++;thumbQueue.shift()().finally(()=>{thumbRunning--;runThumbQueue()})}
+}
+async function makeThumbURL(blob,maxDim,key){
+ try{
+  let small=key?await thumbStore('readonly',o=>o.get(key)):null;
+  if(!small){
+   const im=await createImageBitmap(blob);
+   const scale=Math.min(1,maxDim/Math.max(im.width,im.height));
+   const cv=new OffscreenCanvas(Math.max(1,Math.round(im.width*scale)),Math.max(1,Math.round(im.height*scale)));
+   const ctx=cv.getContext('2d');ctx.imageSmoothingQuality='medium';ctx.drawImage(im,0,0,cv.width,cv.height);im.close();
+   small=await cv.convertToBlob({type:'image/webp',quality:0.82});
+   if(key)thumbStore('readwrite',o=>o.put(small,key));
+  }
+  return URL.createObjectURL(small);
+ }catch(e){return blobURL(blob)}
+}
+function debounceUI(fn,ms=220){let t;return()=>{clearTimeout(t);t=setTimeout(()=>fn(),ms)}}
 function loadImage(blob){return new Promise((res,rej)=>{const u=blobURL(blob),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=()=>{URL.revokeObjectURL(u);rej(Error('Không đọc được ảnh'))};im.src=u})}function readFile(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsArrayBuffer(f)})}function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}async function showTab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['crop','library','compose','backup'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==t));if(t==='library')await renderLibrary();if(t==='compose'){await renderDynamicResourceFields();await renderButtonChoices();await renderComposeGrid();if(!previewParts.length)scheduleCompositePreview();}if(t==='backup')await renderStorage()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 function readImageFile(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>res({url,img,file});img.onerror=rej;img.src=url})}
@@ -2056,12 +2064,12 @@ async function detectSkinNameFromCrop(blob){
 async function cropRecord(s,opts={}){const c=cropVals();if(!c.w||!c.h||c.x+c.w>s.img.naturalWidth||c.y+c.h>s.img.naturalHeight)throw Error('Vùng crop vượt ngoài ảnh nguồn hoặc kích thước không hợp lệ: '+s.file.name);const cv=document.createElement('canvas');cv.width=c.w;cv.height=c.h;const ctx=cv.getContext('2d',{alpha:true});ctx.imageSmoothingEnabled=false;ctx.drawImage(s.img,c.x,c.y,c.w,c.h,0,0,c.w,c.h);const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));cv.width=cv.height=1;const fp=await fingerprintBlob(blob),dup=await findDuplicateSkin(blob);if(dup){let renamed='';const typed=String(s.name||'').trim();if(s.nameDirty&&typed){const next=s.ocrMerged?typed:mergeHeroSkin(typed,skinPartOfName(dup.name));if(next!==dup.name){dup.name=next;await putSkin(dup);renamed=next}s.name=next;s.ocrMerged=true;s.nameDirty=false}return {duplicate:dup.id,renamed}}let name=String(s.name||'').trim(),ocrDetected=false,ocrError=null,ocrInitError=false;if(opts.autoOcr&&!s.ocrMerged){try{if(opts.onOcrStart)opts.onOcrStart();const detected=await detectSkinNameFromCrop(blob);if(detected){s.name=mergeHeroSkin(s.name,detected);s.ocrMerged=true;ocrDetected=true}}catch(e){ocrError=e.message;ocrInitError=!ocrWorkerPromise}}name=String(s.name||'').trim();if(!name&&opts.fallbackFilename)name=s.file.name.replace(/\.[^.]+$/,'');const all=await allSkins(),id=nextId(all),rec={id,name,originalBlob:blob,upscaledBlob:null,originalWidth:c.w,originalHeight:c.h,upscaledWidth:0,upscaledHeight:0,fingerprint:fp,upscaleExportedAt:null,createdAt:Date.now(),order:all.length};await putSkin(rec);s.nameDirty=false;return {id,name,ocrDetected,ocrError,ocrInitError}}
 $('saveCrop').onclick=async()=>{if(cropBusy||!shots[shotIndex])return;cropBusy=true;$('saveCrop').disabled=true;const cur=shots[shotIndex];cur.name=$('cropName').value.trim();try{const result=await cropRecord(cur,{autoOcr:true,onOcrStart:()=>{$('cropMessage').textContent='Đang tự nhận diện tên skin… (lần đầu cần tải bộ OCR ~10-15 MB)'}});if(result.duplicate){$('cropMessage').textContent='Ảnh này đã có trong thư viện ('+result.duplicate+'), không thêm bản trùng.'+(result.renamed?' Đã cập nhật tên: "'+result.renamed+'".':'');if(shots[shotIndex]===cur)$('cropName').value=cur.name||''}else{if(shots[shotIndex]===cur)$('cropName').value=cur.name||'';$('cropMessage').textContent='Đã lưu '+result.id+' vào thư viện'+(result.ocrDetected?' · Tự nhận diện: "'+result.name+'"':(result.ocrError?' · Không chạy được OCR: '+result.ocrError:(result.name?' · Tên: "'+result.name+'"':' · Không nhận diện được tên skin, bạn có thể nhập tay ở Tab 2.')))+'.'}await renderLibrary();await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview()}catch(e){$('cropMessage').textContent=e.message}finally{cropBusy=false;$('saveCrop').disabled=false}};
 $('saveAllCrop').onclick=async()=>{if(cropBusy||!shots.length)return;cropBusy=true;$('saveAllCrop').disabled=true;let done=0,dups=0,ocrOk=0,ocrFailed=false,ocrDisabled=false,errors=[];for(let i=0;i<shots.length;i++){const s=shots[i];try{const result=await cropRecord(s,{autoOcr:!ocrDisabled,fallbackFilename:true,onOcrStart:()=>{$('cropMessage').textContent=`Đang nhận diện tên skin (${i+1}/${shots.length}): ${s.file.name}… (lần đầu có thể mất vài giây tải OCR)`}});if(result.duplicate)dups++;else{done++;if(result.ocrDetected)ocrOk++;if(result.ocrError)ocrFailed=true;if(result.ocrInitError)ocrDisabled=true}}catch(e){errors.push(e.message)}}drawCropPreview();$('cropMessage').textContent=`Đã thêm ${done} ảnh mới (tự nhận diện tên: ${ocrOk}/${done}); bỏ qua ${dups} ảnh trùng.`+(ocrFailed?' Một số ảnh không tải được OCR nên giữ tên file gốc.':'')+(errors.length?' Lỗi: '+errors.join('; '):'');await renderLibrary();await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview();cropBusy=false;$('saveAllCrop').disabled=false};
-function imgThumb(blob){return blobURL(blob)}async function renderLibrary(){const list=await allSkins(),query=$('searchLib').value.toLowerCase(),filter=$('filterLib').value;const filtered=list.filter(s=>(s.id+' '+(s.name||'')).toLowerCase().includes(query)&&(filter==='all'||(filter==='done'?!!s.upscaledBlob:!s.upscaledBlob))).sort((a,b)=>(a.order??0)-(b.order??0));$('libStats').textContent=`Tổng ${list.length} skin · Đã upscale ${list.filter(s=>s.upscaledBlob).length} · Chờ upscale ${list.filter(s=>!s.upscaledBlob).length}`;const grid=$('libraryGrid');grid.innerHTML='';for(const s of filtered){const d=document.createElement('div');d.className='item selectable';const cb=document.createElement('input');cb.type='checkbox';cb.className='pickbox';cb.checked=selectedLibraryIds.has(s.id);cb.title='Chọn skin để xóa';cb.onchange=()=>{cb.checked?selectedLibraryIds.add(s.id):selectedLibraryIds.delete(s.id);updateLibrarySelection(filtered)};const im=document.createElement('img');const blob=s.upscaledBlob||s.originalBlob;im.loading='lazy';getLowResThumbURL(blob,220).then(u=>{if(im.isConnected)im.src=u});const nm=document.createElement('input');nm.type='text';nm.value=s.name||'';nm.placeholder='Tên tướng – tên skin';nm.onchange=async()=>{s.name=nm.value;s.nameVerified=!!nm.value.trim();await putSkin(s);await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview()};const meta=document.createElement('div');meta.className='meta';meta.textContent=`${s.id} · ${s.originalWidth}×${s.originalHeight}px`;const badge=document.createElement('span');badge.className='badge '+(s.upscaledBlob?'good':'warn');badge.textContent=s.upscaledBlob?`Đã upscale · ${s.upscaledWidth}×${s.upscaledHeight}`:'Chờ upscale';const actions=document.createElement('div');actions.className='row';const del=document.createElement('button');del.className='btn danger';del.textContent='Xóa';del.onclick=async()=>{if(confirm(`Xóa ${s.id} khỏi thư viện?`)){await delSkin(s.id);selectedIds.delete(s.id);selectedLibraryIds.delete(s.id);await renderLibrary();await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview()}};actions.append(del);d.append(cb,im,nm,meta,badge,actions);grid.append(d)}updateLibrarySelection(filtered);$('storageStats').textContent=`${list.length} skin · ${(list.reduce((n,s)=>n+(s.originalBlob?.size||0)+(s.upscaledBlob?.size||0),0)/1024/1024).toFixed(1)} MB ảnh đang lưu`}
+function imgThumb(blob){return blobURL(blob)}async function renderLibrary(){const list=await allSkins(),query=$('searchLib').value.toLowerCase(),filter=$('filterLib').value;const filtered=list.filter(s=>(s.id+' '+(s.name||'')).toLowerCase().includes(query)&&(filter==='all'||(filter==='done'?!!s.upscaledBlob:!s.upscaledBlob))).sort((a,b)=>(a.order??0)-(b.order??0));$('libStats').textContent=`Tổng ${list.length} skin · Đã upscale ${list.filter(s=>s.upscaledBlob).length} · Chờ upscale ${list.filter(s=>!s.upscaledBlob).length}`;const grid=$('libraryGrid');grid.innerHTML='';for(const s of filtered){const d=document.createElement('div');d.className='item selectable';const cb=document.createElement('input');cb.type='checkbox';cb.className='pickbox';cb.checked=selectedLibraryIds.has(s.id);cb.title='Chọn skin để xóa';cb.onchange=()=>{cb.checked?selectedLibraryIds.add(s.id):selectedLibraryIds.delete(s.id);updateLibrarySelection(filtered)};const im=document.createElement('img');const blob=s.upscaledBlob||s.originalBlob;im.loading='lazy';getLowResThumbURL(blob,220,s.id).then(u=>{if(im.isConnected)im.src=u});const nm=document.createElement('input');nm.type='text';nm.value=s.name||'';nm.placeholder='Tên tướng – tên skin';nm.onchange=async()=>{s.name=nm.value;s.nameVerified=!!nm.value.trim();await putSkin(s);await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview()};const meta=document.createElement('div');meta.className='meta';meta.textContent=`${s.id} · ${s.originalWidth}×${s.originalHeight}px`;const badge=document.createElement('span');badge.className='badge '+(s.upscaledBlob?'good':'warn');badge.textContent=s.upscaledBlob?`Đã upscale · ${s.upscaledWidth}×${s.upscaledHeight}`:'Chờ upscale';const actions=document.createElement('div');actions.className='row';const del=document.createElement('button');del.className='btn danger';del.textContent='Xóa';del.onclick=async()=>{if(confirm(`Xóa ${s.id} khỏi thư viện?`)){await delSkin(s.id);selectedIds.delete(s.id);selectedLibraryIds.delete(s.id);await renderLibrary();await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview()}};actions.append(del);d.append(cb,im,nm,meta,badge,actions);grid.append(d)}updateLibrarySelection(filtered);$('storageStats').textContent=`${list.length} skin · ${(list.reduce((n,s)=>n+(s.originalBlob?.size||0)+(s.upscaledBlob?.size||0),0)/1024/1024).toFixed(1)} MB ảnh đang lưu`}
 function updateLibrarySelection(visible){$('librarySelectedCount').textContent='Đã chọn '+selectedLibraryIds.size+' skin';$('selectAllLibrary').checked=!!visible.length&&visible.every(s=>selectedLibraryIds.has(s.id))}
 $('selectAllLibrary').onchange=async e=>{const list=await allSkins(),query=$('searchLib').value.toLowerCase(),filter=$('filterLib').value,visible=list.filter(s=>(s.id+' '+(s.name||'')).toLowerCase().includes(query)&&(filter==='all'||(filter==='done'?!!s.upscaledBlob:!s.upscaledBlob)));if(e.target.checked)visible.forEach(s=>selectedLibraryIds.add(s.id));else visible.forEach(s=>selectedLibraryIds.delete(s.id));await renderLibrary()};
 $('markSelectedPending').onclick=async()=>{const ids=[...selectedLibraryIds];if(!ids.length){$('importMessage').textContent='Hãy tích chọn những ảnh crop mới cần xuất để upscale.';return}let count=0;for(const id of ids){const item=await getSkin(id);if(item&&!item.upscaledBlob){item.upscaleExportedAt=null;await putSkin(item);count++}}$('importMessage').textContent=`Đã đưa ${count} ảnh chưa upscale vào danh sách chờ xuất ZIP. Vào bước 1 và bấm “Xuất crop ZIP để upscale”.`;await renderLibrary()};
 $('deleteSelectedLibrary').onclick=async()=>{const ids=[...selectedLibraryIds];if(!ids.length){$('importMessage').textContent='Hãy tích chọn một hoặc nhiều skin cần xóa.';return}if(!confirm(`Xóa ${ids.length} skin đã chọn (bao gồm ảnh gốc và ảnh upscale)?`))return;for(const id of ids){await delSkin(id);selectedIds.delete(id)}selectedLibraryIds.clear();await renderLibrary();await renderComposeGrid();await renderButtonChoices();scheduleCompositePreview();$('importMessage').textContent=`Đã xóa ${ids.length} skin khỏi thư viện.`};
-$('searchLib').oninput=renderLibrary;$('filterLib').onchange=renderLibrary;$('refreshLib').onclick=renderLibrary;
+$('searchLib').oninput=debounceUI(renderLibrary);$('filterLib').onchange=renderLibrary;$('refreshLib').onclick=renderLibrary;
 $('croppedFiles').onchange=async e=>{const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));let added=0,dups=0,errors=[];for(const f of files){try{const dup=await findDuplicateSkin(f);if(dup){dups++;continue}const im=await readImageFile(f),list=await allSkins(),id=nextId(list),fp=await fingerprintBlob(f);await putSkin({id,name:f.name.replace(/\.[^.]+$/,''),originalBlob:f,upscaledBlob:null,originalWidth:im.img.naturalWidth,originalHeight:im.img.naturalHeight,upscaledWidth:0,upscaledHeight:0,fingerprint:fp,upscaleExportedAt:null,createdAt:Date.now(),order:list.length});URL.revokeObjectURL(im.url);added++}catch(err){errors.push(f.name+': '+err.message)}}e.target.value='';await renderLibrary();await renderComposeGrid();await renderButtonChoices();$('importMessage').textContent=`Đã nhập ${added} ảnh mới; bỏ qua ${dups} ảnh trùng.`+(errors.length?' Lỗi: '+errors.join('; '):'');};
 $('exportCropZip').onclick=async()=>{const btn=$('exportCropZip');if(btn.disabled)return;btn.disabled=true;try{await loadZipLibrary();const list=(await allSkins()).filter(s=>!s.upscaleExportedAt&&!s.upscaledBlob).sort((a,b)=>(a.order??0)-(b.order??0));if(!list.length)throw Error('Không có ảnh crop mới chờ upscale. Ảnh đã xuất trước đó hoặc đã upscale sẽ không được xuất lại.');const zip=new JSZip();for(const item of list)zip.file(item.id+'.png',item.originalBlob);const blob=await zip.generateAsync({type:'blob'});download(blob,'AOV_Skin_Crops_Pending_Upscayl.zip');const now=Date.now();for(const item of list){item.upscaleExportedAt=now;await putSkin(item)}$('cropMessage').textContent=`Đã xuất ${list.length} ảnh crop mới chưa upscale. Ảnh cũ không bị xuất lại; giữ nguyên mã skin để nhập ảnh upscale trở lại.`}catch(err){$('cropMessage').textContent=err.message.startsWith('Không có ảnh')?err.message:'Không xuất được ZIP: '+err.message}finally{btn.disabled=false}};
 function skinIdFromFilename(filename){
@@ -2358,9 +2366,7 @@ function renderKv2UI() {
     if (item.blob) {
       const img = document.createElement('img');
       img.className = 'kv2-card-thumb';
-      const u = blobURL(item.blob);
-      kv2ThumbUrls.push(u);
-      img.src = u;
+      getLowResThumbURL(item.blob, 240, item.id).then(u => { if (img.isConnected) img.src = u; });
       img.alt = item.name;
       card.append(img);
     }
@@ -2384,7 +2390,7 @@ function renderKv2UI() {
   }
 }
 
-$('kv2SearchInput')?.addEventListener('input', renderKv2UI);
+$('kv2SearchInput')?.addEventListener('input', debounceUI(renderKv2UI));
 $('kv2ClearBtn')?.addEventListener('click', async () => {
   kv2SelectedIds = [];
   syncButtonSelectionsFromKv2();
@@ -2588,7 +2594,7 @@ async function renderComposeGrid(skipButtons=false){
   im.className='composeCardThumb';
   im.loading='lazy';
   im.alt=fullName;
-  getLowResThumbURL(s.upscaledBlob,220).then(u=>{if(im.isConnected)im.src=u});
+  getLowResThumbURL(s.upscaledBlob,220,s.id).then(u=>{if(im.isConnected)im.src=u});
 
   const label=document.createElement('div');
   label.className='composeCardLabel';
@@ -2619,14 +2625,23 @@ async function renderComposeGrid(skipButtons=false){
      updateComposeStats(lastVisibleCount,lastReadyCount);
      return;
     }
-    const a=await getSkin(swapFirst),b=await getSkin(s.id);
-    if(a&&b){
-     const tmp=a.order;a.order=b.order;b.order=tmp;
-     await putSkin(a);await putSkin(b);
-    }
-    swapFirst=null;
-    await renderComposeGrid(true);
-    scheduleCompositePreview();
+    const firstId=swapFirst;swapFirst=null;
+     const a=await getSkin(firstId),b=await getSkin(s.id);
+     let moved=false;
+     if(a&&b&&a.order!==b.order){
+      const tmp=a.order;a.order=b.order;b.order=tmp;
+      await putSkin(a);await putSkin(b);moved=true;
+     }
+     const other=[...grid.querySelectorAll('.composeCard')].find(el=>el.dataset.id===firstId);
+     if(moved&&other&&d.isConnected){
+      const mark=document.createComment('');other.replaceWith(mark);d.replaceWith(other);mark.replaceWith(d);
+      other.classList.remove('swapPick');
+      const ids=window.__composeReadyIds,x=ids.indexOf(firstId),y=ids.indexOf(s.id);
+      if(x>=0&&y>=0)[ids[x],ids[y]]=[ids[y],ids[x]];
+      refreshComposeOrderBadges();
+      updateComposeStats(lastVisibleCount,lastReadyCount);
+     }else await renderComposeGrid(true);
+     scheduleCompositePreview();
    }
   };
   d.ondragstart=e=>{if(swapMode){e.preventDefault();return}e.dataTransfer.setData('text/plain',s.id)};
@@ -2658,7 +2673,8 @@ function updateComposeStats(visibleCount=lastVisibleCount,totalReady=lastReadyCo
  $('composeStats').textContent=`Đã chọn ${n} skin${filterNote} · Skin chưa upscale không được đưa vào thành phẩm.`;
  updateLayoutStyleHint();
 }
-$('composeSearchInput')?.addEventListener('input',e=>{composeSearch=e.target.value||'';renderComposeGrid(true)});
+const redrawComposeSearch=debounceUI(()=>renderComposeGrid(true));
+$('composeSearchInput')?.addEventListener('input',e=>{composeSearch=e.target.value||'';redrawComposeSearch()});
 $('composeFilterGroup')?.addEventListener('click',e=>{
  const btn=e.target.closest('[data-filter]');
  if(!btn)return;
@@ -3217,7 +3233,7 @@ async function renderResourceStats(){
   all.sort((a,b)=>a.group.localeCompare(b.group)||a.name.localeCompare(b.name,'vi'));
   for(const r of all){
    const row=document.createElement('div');row.className='panel resourceRow';row.style.cssText='padding:9px;margin:0 0 7px';
-   const im=document.createElement('img');im.className='resourceThumb';im.loading='lazy';im.alt=r.name;getLowResThumbURL(r.blob,88).then(u=>{if(im.isConnected)im.src=u});
+   const im=document.createElement('img');im.className='resourceThumb';im.loading='lazy';im.alt=r.name;getLowResThumbURL(r.blob,88,r.id).then(u=>{if(im.isConnected)im.src=u});
    const name=document.createElement('span');name.textContent=r.name;name.style.cssText='overflow-wrap:anywhere;min-width:0';
    const grp=document.createElement('select');grp.style.cssText='width:100%;padding:7px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px';
    for(const g of ['vip','items','hero','skin','buttons','other']){const o=document.createElement('option');o.value=g;o.textContent=groupLabel(g);grp.append(o)}
