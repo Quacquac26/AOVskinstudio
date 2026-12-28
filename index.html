@@ -623,6 +623,40 @@ input[type=checkbox] {
 /* Crop Overlay */
 .cropPrev { position: relative; display: inline-block; max-width: 100%; }
 .cropPrev img { display: block; max-width: 100%; max-height: 540px; border-radius: 6px; }
+.cropResultBox {
+  margin-top: 12px;
+  background: var(--panel2);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+.cropResultHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.cropResultHead strong {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--text);
+}
+#cropResultPreview {
+  min-height: 150px;
+  max-height: 280px;
+  padding: 10px;
+}
+#cropResultPreview canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 256px;
+  width: auto;
+  height: auto;
+  border-radius: 5px;
+  box-shadow: var(--shadow-canvas);
+}
 .cropRect {
   position: absolute;
   border: 2px solid var(--cyan-bright);
@@ -1315,7 +1349,7 @@ input[type=checkbox] {
       </div>
     </div>
     <div class="headerMeta">
-      <span class="badge good"><span class="badgeDot" aria-hidden="true"></span>Sony 2560 × 1096</span>
+      <span class="badge good"><span class="badgeDot" aria-hidden="true"></span>Sony 3840 × 1644</span>
       <span class="badge"><span class="badgeDot" aria-hidden="true"></span>IndexedDB Local</span>
     </div>
   </header>
@@ -1351,7 +1385,7 @@ input[type=checkbox] {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
             Nhập screenshot và cắt skin
           </h2>
-          <div class="hint">Mỗi screenshot tương ứng một skin. Preset mặc định: X=193, Y=356, rộng=255, cao=392 px. Có thể chỉnh bằng ô số hoặc con lăn.</div>
+          <div class="hint">Mỗi screenshot tương ứng một skin. Preset mặc định (3840 × 1644 px): X=290, Y=534, rộng=383, cao=588 px. Có thể chỉnh bằng ô số hoặc con lăn.</div>
         </div>
         <label class="btn primary">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -1362,21 +1396,28 @@ input[type=checkbox] {
       <div class="grid2" style="margin-top:14px">
         <div>
           <div class="preview" id="cropPreview"><span class="hint">Chọn screenshot để xem vùng cắt</span></div>
-          <div class="stats"><span id="sourceDim">Chưa có ảnh</span><span id="cropDim">Crop: 255 × 392 px</span><span id="cropStatus"></span></div>
+          <div class="stats"><span id="sourceDim">Chưa có ảnh</span><span id="cropDim">Crop: 383 × 588 px</span><span id="cropStatus"></span></div>
         </div>
         <div>
           <h3 class="sectionTitle" style="font-size:14.5px;margin-bottom:10px">Thông số vùng cắt (pixel ảnh nguồn)</h3>
           <div class="fields">
-            <div class="field"><label>X</label><input id="cx" type="number" value="193" min="0"></div>
-            <div class="field"><label>Y</label><input id="cy" type="number" value="356" min="0"></div>
-            <div class="field"><label>Chiều rộng</label><input id="cw" type="number" value="255" min="1"></div>
-            <div class="field"><label>Chiều cao</label><input id="ch" type="number" value="392" min="1"></div>
+            <div class="field"><label>X</label><input id="cx" type="number" value="290" min="0"></div>
+            <div class="field"><label>Y</label><input id="cy" type="number" value="534" min="0"></div>
+            <div class="field"><label>Chiều rộng</label><input id="cw" type="number" value="383" min="1"></div>
+            <div class="field"><label>Chiều cao</label><input id="ch" type="number" value="588" min="1"></div>
           </div>
           <div class="row" style="margin-top:10px">
             <button class="btn" id="cropReset">Khôi phục preset cơ bản</button>
             <button class="btn" id="cropApply">Cập nhật xem trước</button>
           </div>
-          <p class="hint" style="margin:10px 0">Con lăn trên từng ô: 1 px; Shift + lăn: 5 px; Ctrl + lăn: 10 px. Khung cắt lấy phần bên trong viền vàng, không lấy viền. Nếu ảnh nguồn không đúng 2560 × 1096, kiểm tra lại trước khi cắt.</p>
+          <p class="hint" style="margin:10px 0">Con lăn trên từng ô: 1 px; Shift + lăn: 5 px; Ctrl + lăn: 10 px. Khung cắt lấy phần bên trong viền vàng, không lấy viền. Nếu ảnh nguồn không đúng 3840 × 1644, kiểm tra lại trước khi cắt.</p>
+          <div class="cropResultBox" id="cropResultBox">
+            <div class="cropResultHead">
+              <strong>Ảnh sau khi cắt (xem trước)</strong>
+              <span class="badge" id="cropResultMeta">Chưa xem trước</span>
+            </div>
+            <div class="preview" id="cropResultPreview"><span class="hint">Bấm <b>“Cập nhật xem trước”</b> để xem ảnh thực tế sau khi cắt.</span></div>
+          </div>
           <div class="bar"></div>
           <div class="field">
             <label>Tên tướng / tên skin (áp dụng ảnh đang chọn)</label>
@@ -1757,7 +1798,7 @@ input[type=checkbox] {
   </div>
 </div>
 <script>
-const $=id=>document.getElementById(id);const DB='AOVSkinStudioDB',STORE='skins',META='meta';let db,shots=[],shotIndex=0,selectedLibraryIds=new Set(),profileBlob=null,avatarBlob=null,rankBlob=null,ingameBlob=null,featured=[],selectedIds=new Set(),lastCanvases=[],resources=[],buttonSelections={},swapMode=false,swapFirst=null;const DEFAULT={x:193,y:356,w:255,h:392};let crop={...DEFAULT};
+const $=id=>document.getElementById(id);const DB='AOVSkinStudioDB',STORE='skins',META='meta';let db,shots=[],shotIndex=0,selectedLibraryIds=new Set(),profileBlob=null,avatarBlob=null,rankBlob=null,ingameBlob=null,featured=[],selectedIds=new Set(),lastCanvases=[],resources=[],buttonSelections={},swapMode=false,swapFirst=null;const DEFAULT={x:290,y:534,w:383,h:588};let crop={...DEFAULT};
 function openDB(){return new Promise((res,rej)=>{const q=indexedDB.open(DB,2);q.onupgradeneeded=()=>{const d=q.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});if(!d.objectStoreNames.contains(META))d.createObjectStore(META,{keyPath:'key'});if(!d.objectStoreNames.contains('resources'))d.createObjectStore('resources',{keyPath:'id'})};q.onsuccess=()=>{db=q.result;res(db)};q.onerror=()=>rej(q.error)})}function tx(store,mode='readonly'){return db.transaction(store,mode).objectStore(store)}function req(p){return new Promise((res,rej)=>{p.onsuccess=()=>res(p.result);p.onerror=()=>rej(p.error)})}async function allSkins(){return await req(tx(STORE).getAll())}async function getSkin(id){return await req(tx(STORE).get(id))}async function putSkin(s){return req(tx(STORE,'readwrite').put(s))}async function delSkin(id){return req(tx(STORE,'readwrite').delete(id))}async function getMeta(k){return await req(tx(META).get(k))}async function putMeta(k,v){return req(tx(META,'readwrite').put({key:k,value:v}))}function nextId(list){let n=1;const used=new Set(list.map(s=>s.id));while(used.has('skin_'+String(n).padStart(4,'0')))n++;return 'skin_'+String(n).padStart(4,'0')}
 function blobURL(blob){return URL.createObjectURL(blob)}
 const thumbCache=new WeakMap();
@@ -1787,11 +1828,41 @@ async function getLowResThumbURL(blob,maxDim=96){
 function loadImage(blob){return new Promise((res,rej)=>{const u=blobURL(blob),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=()=>{URL.revokeObjectURL(u);rej(Error('Không đọc được ảnh'))};im.src=u})}function readFile(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsArrayBuffer(f)})}function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}async function showTab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['crop','library','compose','backup'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==t));if(t==='library')await renderLibrary();if(t==='compose'){await renderDynamicResourceFields();await renderButtonChoices();await renderComposeGrid();if(!previewParts.length)scheduleCompositePreview();}if(t==='backup')await renderStorage()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 function readImageFile(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>res({url,img,file});img.onerror=rej;img.src=url})}
-function cropVals(){return {x:+$('cx').value||0,y:+$('cy').value||0,w:+$('cw').value||0,h:+$('ch').value||0}}function drawCropPreview(){const r=shots[shotIndex];if(!r){$('cropPreview').innerHTML='<span class="hint">Chọn screenshot để xem vùng cắt</span>';return}const c=cropVals(),scale=Math.min(1,900/r.img.naturalWidth,520/r.img.naturalHeight),wrap=document.createElement('div');wrap.className='cropPrev';wrap.style.width=(r.img.naturalWidth*scale)+'px';const im=document.createElement('img');im.src=r.url;im.style.width='100%';const rect=document.createElement('div');rect.className='cropRect';rect.style.left=(c.x/r.img.naturalWidth*100)+'%';rect.style.top=(c.y/r.img.naturalHeight*100)+'%';rect.style.width=(c.w/r.img.naturalWidth*100)+'%';rect.style.height=(c.h/r.img.naturalHeight*100)+'%';wrap.append(im,rect);$('cropPreview').replaceChildren(wrap);$('sourceDim').textContent=`Nguồn: ${r.img.naturalWidth} × ${r.img.naturalHeight}px`;$('cropDim').textContent=`Crop: ${c.w} × ${c.h}px`;$('cropStatus').textContent=(r.img.naturalWidth===2560&&r.img.naturalHeight===1096)?'Đúng chuẩn Sony':'Ảnh không đúng 2560 × 1096';$('cropStatus').className=(r.img.naturalWidth===2560&&r.img.naturalHeight===1096)?'good':'warn';$('cropName').value=r.name||''}
+let cropResultShown=false;
+function renderCroppedResultPreview(forceShow=false){
+ const box=$('cropResultPreview'),meta=$('cropResultMeta');
+ if(!box||!meta)return;
+ if(forceShow)cropResultShown=true;
+ const r=shots[shotIndex];
+ if(!r){
+  box.innerHTML='<span class="hint">Chưa có screenshot nào. Hãy chọn ảnh ở góc trên trước.</span>';
+  meta.textContent='Chưa có ảnh';
+  meta.className='badge';
+  return;
+ }
+ if(!cropResultShown)return;
+ const c=cropVals();
+ const natW=r.img.naturalWidth,natH=r.img.naturalHeight;
+ if(c.w<=0||c.h<=0||c.x<0||c.y<0||c.x+c.w>natW||c.y+c.h>natH){
+  box.innerHTML=`<span class="warn" style="font-size:12px;text-align:center">Vùng cắt vượt ngoài ảnh nguồn (${natW} × ${natH} px). Hãy chỉnh lại X, Y, rộng, cao.</span>`;
+  meta.textContent='Vượt ngoài ảnh';
+  meta.className='badge warn';
+  return;
+ }
+ const cv=document.createElement('canvas');
+ cv.width=c.w;cv.height=c.h;
+ const ctx=cv.getContext('2d',{alpha:true});
+ ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(r.img,c.x,c.y,c.w,c.h,0,0,c.w,c.h);
+ box.replaceChildren(cv);
+ meta.textContent=`${c.w} × ${c.h} px`;
+ meta.className='badge good';
+}
+function cropVals(){return {x:+$('cx').value||0,y:+$('cy').value||0,w:+$('cw').value||0,h:+$('ch').value||0}}function drawCropPreview(){const r=shots[shotIndex];if(!r){$('cropPreview').innerHTML='<span class="hint">Chọn screenshot để xem vùng cắt</span>';if(cropResultShown)renderCroppedResultPreview();return}const c=cropVals(),scale=Math.min(1,900/r.img.naturalWidth,520/r.img.naturalHeight),wrap=document.createElement('div');wrap.className='cropPrev';wrap.style.width=(r.img.naturalWidth*scale)+'px';const im=document.createElement('img');im.src=r.url;im.style.width='100%';const rect=document.createElement('div');rect.className='cropRect';rect.style.left=(c.x/r.img.naturalWidth*100)+'%';rect.style.top=(c.y/r.img.naturalHeight*100)+'%';rect.style.width=(c.w/r.img.naturalWidth*100)+'%';rect.style.height=(c.h/r.img.naturalHeight*100)+'%';wrap.append(im,rect);$('cropPreview').replaceChildren(wrap);$('sourceDim').textContent=`Nguồn: ${r.img.naturalWidth} × ${r.img.naturalHeight}px`;$('cropDim').textContent=`Crop: ${c.w} × ${c.h}px`;$('cropStatus').textContent=(r.img.naturalWidth===3840&&r.img.naturalHeight===1644)?'Đúng chuẩn Sony':'Ảnh không đúng 3840 × 1644';$('cropStatus').className=(r.img.naturalWidth===3840&&r.img.naturalHeight===1644)?'good':'warn';$('cropName').value=r.name||'';if(cropResultShown)renderCroppedResultPreview()}
 let selectedShotIndexes=new Set();
 function renderShots(){ $('shotCount').textContent=shots.length+' ảnh';const q=$('shotQueue');q.innerHTML='';shots.forEach((s,i)=>{const d=document.createElement('div');d.className='item selectable';const cb=document.createElement('input');cb.type='checkbox';cb.className='pickbox';cb.checked=selectedShotIndexes.has(i);cb.title='Chọn ảnh để xóa';cb.onchange=()=>{cb.checked?selectedShotIndexes.add(i):selectedShotIndexes.delete(i);$('shotSelectedCount').textContent='Đã chọn '+selectedShotIndexes.size+' ảnh';$('selectAllShots').checked=shots.length>0&&selectedShotIndexes.size===shots.length};const im=document.createElement('img');im.src=s.url;const title=document.createElement('strong');title.textContent=s.file.name;const meta=document.createElement('div');meta.className='meta';meta.textContent=`${s.img.naturalWidth}×${s.img.naturalHeight} · ${i===shotIndex?'Đang chọn':'Chờ cắt'}`;const btn=document.createElement('button');btn.className='btn';btn.textContent='Chọn';btn.onclick=()=>{shotIndex=i;drawCropPreview();renderShots()};d.append(cb,im,title,meta,btn);q.append(d)});$('shotSelectedCount').textContent='Đã chọn '+selectedShotIndexes.size+' ảnh';$('selectAllShots').checked=shots.length>0&&selectedShotIndexes.size===shots.length}
 $('screens').onchange=async e=>{for(const f of [...e.target.files])if(f.type.startsWith('image/'))shots.push(await readImageFile(f));e.target.value='';shotIndex=0;drawCropPreview();renderShots()};$('selectAllShots').onchange=e=>{selectedShotIndexes.clear();if(e.target.checked)shots.forEach((_,i)=>selectedShotIndexes.add(i));renderShots()};$('clearShots').onclick=()=>{if(!selectedShotIndexes.size){$('cropMessage').textContent='Hãy tích chọn một hoặc nhiều screenshot cần xóa.';return}const remove=[...selectedShotIndexes].sort((a,b)=>b-a);for(const i of remove){const [s]=shots.splice(i,1);if(s)URL.revokeObjectURL(s.url);if(i<shotIndex)shotIndex--;else if(i===shotIndex)shotIndex=Math.min(shotIndex,shots.length-1)}selectedShotIndexes.clear();drawCropPreview();renderShots()};
-['cx','cy','cw','ch'].forEach(id=>{const el=$(id);el.oninput=drawCropPreview;el.addEventListener('wheel',e=>{e.preventDefault();const step=e.ctrlKey?10:e.shiftKey?5:1;const min=(id==='cw'||id==='ch')?1:0;el.value=Math.max(min,(+el.value||0)+(e.deltaY<0?step:-step));drawCropPreview()},{passive:false})});$('cropReset').onclick=()=>{Object.entries(DEFAULT).forEach(([k,v])=>$('c'+k).value=v);drawCropPreview()};$('cropApply').onclick=drawCropPreview;
+['cx','cy','cw','ch'].forEach(id=>{const el=$(id);el.oninput=drawCropPreview;el.addEventListener('wheel',e=>{e.preventDefault();const step=e.ctrlKey?10:e.shiftKey?5:1;const min=(id==='cw'||id==='ch')?1:0;el.value=Math.max(min,(+el.value||0)+(e.deltaY<0?step:-step));drawCropPreview()},{passive:false})});$('cropReset').onclick=()=>{Object.entries(DEFAULT).forEach(([k,v])=>$('c'+k).value=v);drawCropPreview()};$('cropApply').onclick=()=>{drawCropPreview();renderCroppedResultPreview(true);$('cropResultBox')?.scrollIntoView({behavior:'smooth',block:'nearest'})};
 async function fingerprintBlob(blob){const buf=await blob.arrayBuffer();if(window.crypto?.subtle){const hash=await crypto.subtle.digest('SHA-256',buf);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=2166136261;const bytes=new Uint8Array(buf);for(const b of bytes){h^=b;h=Math.imul(h,16777619)}return 'fnv_'+(h>>>0).toString(16)+'_'+bytes.length}
 async function findDuplicateSkin(blob){const fp=await fingerprintBlob(blob),all=await allSkins();for(const s of all){let old=s.fingerprint;if(!old&&s.originalBlob){old=await fingerprintBlob(s.originalBlob);s.fingerprint=old;await putSkin(s)}if(old===fp)return s}return null}
 let cropBusy=false;
