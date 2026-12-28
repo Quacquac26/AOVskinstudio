@@ -1925,13 +1925,26 @@ function findSkinTextLines(mask,w,h,cropH){
   const center=1-Math.min(1,Math.abs((r.x0+r.x1)/2-w/2)/(w/2));
   r.score=r.items.reduce((n,i)=>n+i.cw,0)*center*center*Math.min(r.items.length,8);
  }
- rows.sort((a,b)=>b.score-a.score);
+  rows.sort((a,b)=>b.score-a.score);
  const main=rows[0];if(!main)return null;
- /* tên dài có thể xuống 2 dòng */
- const picked=[main,...rows.slice(1).filter(r=>r.score>main.score*0.3&&Math.abs(r.cy-main.cy)<main.lh*2&&Math.abs(r.lh-main.lh)<main.lh*0.3).slice(0,1)].sort((a,b)=>a.cy-b.cy);
+ /* tên dài xuống dòng: ghép thêm dòng canh giữa nằm sát trên/dưới, dù chỉ có 1 từ ngắn */
+ const picked=[main];
+ for(let added=true;added&&picked.length<3;){
+  added=false;
+  for(const r of rows){
+   if(picked.includes(r))continue;
+   const near=picked.some(p=>{const gap=Math.abs(r.cy-p.cy);return gap>main.lh*1.2&&gap<main.lh*3.4});
+   const centered=Math.abs((r.x0+r.x1)/2-w/2)<w*0.08;
+   const sameSize=r.lh>main.lh*0.7&&r.lh<main.lh*1.4;
+   if(near&&centered&&sameSize&&r.x1-r.x0>=main.lh){picked.push(r);added=true;break}
+  }
+ }
+ picked.sort((a,b)=>a.cy-b.cy);
+ /* dấu thanh thuộc về dòng có chữ nằm sát nó nhất */
+ const dist=(c,r)=>Math.min(1e9,...r.items.filter(i=>i.x0<=c.x1+2&&i.x1>=c.x0-2).map(i=>Math.max(0,i.y0-c.y1,c.y0-i.y1)));
  return picked.map(r=>{
   const gap=r.lh*1.2;
-  const keep=comps.filter(c=>c.cy>r.cy-r.lh*1.15&&c.cy<r.cy+r.lh*0.95&&c.x1>r.x0-gap&&c.x0<r.x1+gap);
+  const keep=comps.filter(c=>c.cy>r.cy-r.lh*1.15&&c.cy<r.cy+r.lh*1.2&&c.x1>r.x0-gap&&c.x0<r.x1+gap&&(r.items.includes(c)||picked.every(o=>o===r||(!o.items.includes(c)&&dist(c,r)<=dist(c,o)))));
   return {keep,x0:Math.min(...keep.map(c=>c.x0)),y0:Math.min(...keep.map(c=>c.y0)),x1:Math.max(...keep.map(c=>c.x1)),y1:Math.max(...keep.map(c=>c.y1)),lh:r.lh};
  });
 }
@@ -1997,7 +2010,7 @@ function cleanOcrSkinName(rawText){
   while(words.length&&noise(words[0]))words.shift();
   while(words.length&&noise(words[words.length-1]))words.pop();
   return words.join(' ').replace(/\.+$/,'');
- }).filter(line=>line.length>=2&&!statusRe.test(line)).join(' ').trim();
+  }).filter(line=>line.length>=2).join(' ').trim().replace(statusRe,'');
 }
 function foldSkinName(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim()}
 function skinPartOfName(v){const parts=String(v||'').split(/\s+[-–—]\s+/);return parts[parts.length-1].replace(/^[\s\-–—]+/,'').trim()}
@@ -2038,7 +2051,13 @@ async function detectSkinNameFromCrop(blob){
   /* chọn kết quả được nhiều phiên bản ảnh đồng ý và có độ tin cậy cao */
   const score=r=>r.conf+8*results.filter(o=>o.text===r.text).length;
   results.sort((a,b)=>score(b)-score(a));
-  return results[0].conf>=35?await matchKnownSkinName(results[0].text):'';
+    /* dấu nặng rất nhỏ hay bị mất: lấy lại nếu một bản đọc khác (đủ tin cậy) nhìn thấy */
+  const words=results[0].text.split(' ');
+  for(const o of results)if(o.conf>=results[0].conf-20){
+   const other=o.text.split(' ');
+   if(other.length===words.length)other.forEach((t,i)=>{if(t!==words[i]&&t.normalize('NFD').replace(/\u0323/g,'')===words[i].normalize('NFD'))words[i]=t});
+  }
+  return results[0].conf>=35?await matchKnownSkinName(words.join(' ')):'';
  }finally{
   fallback.width=fallback.height=1;
   for(const lines of variants)for(const cv of lines)cv.width=cv.height=1;
